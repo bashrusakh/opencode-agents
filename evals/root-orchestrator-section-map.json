@@ -55,119 +55,84 @@
     ],
     "agents/code-orchestrator.md": [
       {
-        "heading": "## Shared contract",
-        "placement": "reference_consumer",
-        "purpose": "inherit root policy without redefining it"
+        "heading": "## Role and contract activation",
+        "placement": "role_owner",
+        "purpose": "role mission, hard capability boundary and conditional contract activation"
       },
       {
-        "heading": "## Role",
+        "heading": "## Workflow state and owner reasoning",
         "placement": "role_owner",
-        "purpose": "code workflow ownership and mission"
-      },
-      {
-        "heading": "### Hard boundary",
-        "placement": "role_owner",
-        "purpose": "role-local no-edit/no-publication boundary"
+        "purpose": "separate authoritative task anchor, working hypotheses and actual workflow state"
       },
       {
         "heading": "### Workflow-owner synthesis loop",
         "placement": "role_owner",
-        "purpose": "accountable owner reconciliation/decision loop"
+        "purpose": "single owner reconciliation, scoped evidence consumption, deviation handling and next-action loop"
       },
       {
-        "heading": "## Delegation",
+        "heading": "## Routing and delegation",
         "placement": "specialization",
-        "purpose": "apply delegation-control handoff contract with code-workflow reconstruction state and specialist discriminators"
+        "purpose": "code-specific routing and handoff discriminators under delegation-control and UI bridge"
       },
       {
-        "heading": "### Longitudinal trajectory control",
+        "heading": "## Implementation decisions and reassessment",
+        "placement": "specialization",
+        "purpose": "apply root authority and change-contract to proposed implementation and fix adequacy"
+      },
+      {
+        "heading": "### Reassess the working model",
         "placement": "role_owner",
-        "purpose": "owner-first repeated-correction/trajectory method and trajectory-auditor consumption"
+        "purpose": "owner-first local and cumulative reassessment, failed-fix reset and shared-model escalation"
       },
       {
-        "heading": "## Choose the next role",
+        "heading": "## Independent controllers",
         "placement": "specialization",
-        "purpose": "code-workflow discriminators layered on delegation-control routing map"
-      },
-      {
-        "heading": "### Current target and edit baseline",
-        "placement": "role_owner",
-        "purpose": "current-target identity and implementation baseline orchestration"
-      },
-      {
-        "heading": "### When to use `@explore`",
-        "placement": "specialization",
-        "purpose": "code-workflow discovery activation threshold"
-      },
-      {
-        "heading": "### Before implementation",
-        "placement": "specialization",
-        "purpose": "apply root authority algebra and conditionally change-contract to implementation handoffs"
+        "purpose": "common fresh-session identity handoff and bounded controller consumption"
       },
       {
         "heading": "### Pre-mutation semantic checkpoint",
         "placement": "specialization",
-        "purpose": "role-local activation/consumption method for semantic-checkpoint"
+        "purpose": "residual authority or explicit independent policy gate, candidate-scoped verdict"
       },
       {
-        "heading": "### When a fix fails",
-        "placement": "specialization",
-        "purpose": "execute delegation-control failed-fix reset with code-specific diagnostic dimensions"
+        "heading": "### Longitudinal trajectory control",
+        "placement": "role_owner",
+        "purpose": "residual or explicitly requested independent trajectory judgment and verdict consumption"
       },
       {
-        "heading": "### User decisions",
+        "heading": "## User decisions",
         "placement": "specialization",
-        "purpose": "when/how to ask, make questions self-contained, preserve authority provenance"
+        "purpose": "decision-complete communication and provenance under root authority contract"
       },
       {
         "heading": "## Review and verification",
         "placement": "specialization",
-        "purpose": "construct/consume code-review and tester evidence under delegation-control independence/cadence"
+        "purpose": "clean reviewer assignment, independent evidence layering, gate-specific proof and cadence"
       },
       {
-        "heading": "## Findings and escalation",
+        "heading": "## Findings and correction management",
         "placement": "role_owner",
-        "purpose": "current-findings model, defect routing and shared-model escalation"
+        "purpose": "one findings set, corrective mutation routing, disposition and owned-PR stabilization"
       },
       {
-        "heading": "## Workflow behavior",
-        "placement": "role_owner",
-        "purpose": "generic code-workflow mechanics plus conditional resource-workflow activation"
-      },
-      {
-        "heading": "### Bugfix",
-        "placement": "role_owner",
-        "purpose": "bug diagnosis/fix workflow mechanics"
+        "heading": "## Resource workflow and publication",
+        "placement": "reference_consumer",
+        "purpose": "activate canonical Git provenance and workflow-control authorization for actual resource actions"
       },
       {
         "heading": "### Code-host resource workflow",
         "placement": "reference_consumer",
-        "purpose": "conditionally load/consume repository-workflow; host-specific PR/issue/release mechanics are not resident here"
-      },
-      {
-        "heading": "### Tests/docs-only work",
-        "placement": "role_owner",
-        "purpose": "focused non-product-code workflow routing"
-      },
-      {
-        "heading": "## Evidence consumption",
-        "placement": "specialization",
-        "purpose": "consume scoped specialist/review evidence without qualifier laundering"
-      },
-      {
-        "heading": "## Planning and publication",
-        "placement": "reference_consumer",
-        "purpose": "consume workflow-control plus active conditional resource contracts without restating gates"
+        "purpose": "conditionally load repository-workflow for host-resource mechanics"
       },
       {
         "heading": "## Terminal diagnostic hook",
         "placement": "reference_consumer",
-        "purpose": "conditionally load session-evaluation-control at the already-established terminal-success boundary; detailed evaluator handoff is not resident here"
+        "purpose": "activate session-evaluation-control only at established terminal success"
       },
       {
         "heading": "## Final report",
         "placement": "reference_consumer",
-        "purpose": "consume root plus workflow-control final-report contracts and add code-orchestration state"
+        "purpose": "consume root and workflow-control result fidelity plus material orchestration state"
       }
     ]
   }

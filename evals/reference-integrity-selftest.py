@@ -26,4 +26,6 @@ assert run_fixture('Apply Root sections 2.2 and 7.'), 'dangling root section pas
 assert run_fixture('Use the root `### Update` form.'), 'stale Update owner passed'
 assert run_fixture('Use the root review cadence.'), 'stale review cadence passed'
 assert run_fixture('Use root section 2.2.','Stop at another root gate.'), 'stale pack-skill root gate passed'
+assert run_fixture('Apply root section 2.2.','Fix/regression: applicable sections 7.2 and 7.3 are satisfied.'), 'legacy unnamed fix/regression references passed'
+assert not run_fixture('Apply root section 2.2.','Apply change-contract Right-level implementation boundary and Regression guard.'), 'named fix/regression reference failed'
 print('REFERENCE INTEGRITY SELFTEST: PASS')

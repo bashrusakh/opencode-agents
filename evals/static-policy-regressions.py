@@ -299,7 +299,7 @@ check(
     "semantic-checkpoint: blocker/replacement enforcement missing",
 )
 check(
-    "a blocker may establish non-viability of the original path but does not itself authorize the replacement" in evaluator_sem,
+    "A blocker may establish non-viability of the original path but does not itself authorize the replacement" in evaluator_sem,
     "session-evaluator: blocker/replacement diagnostic guard missing",
 )
 
@@ -315,7 +315,7 @@ check(
 )
 check(
     "selected role's standing contract" in evaluator_sem
-    and "partial result was not later consumed as completion of a broader stage" in evaluator_sem,
+    and "whether a partial result was consumed as broader completion" in evaluator_sem,
     "session-evaluator: assignment/role-contract diagnostic guard missing",
 )
 check(
@@ -339,7 +339,7 @@ check(
 )
 check(
     "check judgment-context isolation" in evaluator_sem
-    and "must not pre-anchor the fresh child with prior verdicts" in evaluator_sem
+    and "actual exposed prior verdicts" in evaluator_sem
     and "targeted re-review" in evaluator_sem
     and "fresh whole-scope judgment" in evaluator_sem,
     "session-evaluator: independent-judgment contamination diagnostic guard missing",
@@ -438,7 +438,7 @@ check(
     "## Correction / stabilization" in pr_readiness_sem
     and "not Candidate HEADs merely because they are committed, locally green, independently spot-checked, or targeted-re-reviewed" in pr_readiness_sem
     and "Do not invoke final whole-PR review merely because an individual correction batch ended" in pr_readiness_sem
-    and "exit gate from stabilization" in pr_readiness_sem,
+    and "Final whole-PR review judges the stable Candidate produced by stabilization" in pr_readiness_sem,
     "pr-readiness: correction/stabilization boundary missing",
 )
 check(
@@ -451,18 +451,18 @@ check(
     "consume `pr-readiness` **Correction / stabilization**" in code_orchestrator_sem
     and "not a Candidate-promotion event by itself" in code_orchestrator_sem
     and "do not turn whole-review into a `fix -> review -> fix -> review` discovery loop" in code_orchestrator_sem
-    and "Do not invoke final whole-PR review simply because one debugger/build package returned green" in code_orchestrator_sem,
+    and "review cadence and stable Candidate boundary defined by that skill" in code_orchestrator_sem,
     "code-orchestrator: correction-state / whole-review cadence guard missing",
 )
 
 # v31.1: producer completion cannot widen consumer/owner closure beyond returned evidence.
 manual = text("docs/semantic-design-manual.md")
 check(
-    "closure/completeness conclusion as a proposition-scoped claim, not workflow state" in code_orchestrator_sem
+    "its closure claim as evidence, not workflow state" in code_orchestrator_sem
     and "closure surface claimed" in code_orchestrator_sem
-    and "evidentiary surface actually returned" in code_orchestrator_sem
+    and "assignment and evidence returned" in code_orchestrator_sem
     and "Producer completion and parent acceptance are separate" in code_orchestrator_sem
-    and "preserve the broader claim as unresolved" in code_orchestrator_sem,
+    and "Keep the broader claim unresolved" in code_orchestrator_sem,
     "code-orchestrator: returned closure claim/evidence breadth adjudication missing",
 )
 check(
@@ -475,7 +475,7 @@ check(
 repository_workflow_sem = text("skills/repository-workflow/SKILL.md")
 check(
     "Representative examples, local green checks" in code_orchestrator_sem
-    and "cannot establish broader domain/owner/invariant closure unless that evidence discriminates the broader proposition" in code_orchestrator_sem,
+    and "cannot establish broader domain/owner/invariant closure without discriminating evidence" in code_orchestrator_sem,
     "code-orchestrator: unqualified producer certainty can still launder representative evidence into broad closure",
 )
 check(
@@ -521,7 +521,6 @@ check(
     "Do not reconstruct a missing governing contract" in evaluator_sem
     and "instruction-compliance result for that decision is `unverified`" in evaluator_sem
     and "apparently equivalent workflow evidence" in evaluator_sem
-    and "overall compliance verdict may be positive only when every material area necessary to that verdict has both established governing instructions and sufficient primary evidence" in evaluator_sem
     and "A positive overall compliance claim requires established governing instructions and sufficient primary evidence" in evaluator_sem,
     "session-evaluator: unavailable governing contract can still be normalized into compliance",
 )
@@ -529,8 +528,7 @@ check(
     "explicit requirement to use managed OCR changes the review **method/evidence source**, not the role that owns the review" in code_orchestrator_sem
     and "pass the OCR requirement into that reviewer assignment" in code_orchestrator_sem
     and "must not substitute a direct OCR call for the reviewer stage" in code_orchestrator_sem
-    and "only that managed method is unavailable/waived" in code_orchestrator_sem
-    and "Managed OCR does not create or transfer review ownership" in code_orchestrator_sem,
+    and "only that managed method is unavailable/waived" in code_orchestrator_sem,
     "code-orchestrator: explicit OCR requirement can still replace reviewer-owned final review",
 )
 check(
@@ -648,15 +646,15 @@ check(
 )
 check(
     "Review the candidate independently against the authoritative task contract" in reviewer
-    and "implementation mechanism constrains the solution only to that exact established proposition" in reviewer
-    and "does not waive collateral effects that were not separately accepted" in reviewer
+    and "implementation mechanism constrains only that exact proposition" in reviewer
+    and "not correctness evidence or authority for unaccepted collateral effects" in reviewer
     and "contract/design incompatibility" in reviewer
     and "exact accepted envelope" in reviewer,
     "reviewer: implementation-constraint independence/tradeoff boundary missing",
 )
 check(
-    "materially changes the amount, placement, frequency, or scaling of work" in reviewer
-    and "compare the candidate with Base behavior or an established performance/resource expectation" in reviewer
+    "materially changes the amount, placement, frequency or scaling of work" in reviewer
+    and "compare with Base or established resource expectations at representative scale" in reviewer
     and "allocations/memory growth" in reviewer
     and "performance/resource regression" in reviewer
     and "report the specific evidence gap" in reviewer,
@@ -666,7 +664,7 @@ check(
     "Do not waive wrong fix level because the requested case passes" in reviewer
     and "test-specific branches, duplicated policy, compatibility tricks" in reviewer
     and "temporary workarounds" in reviewer
-    and "never silently normalize it into production-grade design" in reviewer,
+    and "Never silently normalize temporary workarounds into production-grade design" in reviewer,
     "reviewer: wrong-fix-level/workaround reporting contract missing",
 )
 check(
@@ -692,12 +690,12 @@ check(
 check(
     "task-specific judgmental or investigative information actually present in the reviewer's model-visible context" in reviewer
     and "does **not** by itself contaminate a fresh review" in reviewer
-    and "uncertainty about whether such a capability could reveal prior context is not evidence" in reviewer
+    and "uncertainty about exposure is not evidence of exposure" in reviewer
     and "Do not proactively retrieve prior-task/session memory" in reviewer
     and "Do not run parent-task checkpoint/memory recovery" in reviewer
     and "whole-PR authoritative acceptance model" in reviewer
     and "Coverage: full PR` describes host diff coverage, not semantic acceptance-model completeness" in reviewer
-    and "Do not block the review, request integration changes, or treat freshness as unproven merely because a recall capability is available" in reviewer
+    and "Do not block or request integration changes merely because a capability exists" in reviewer
     and "parent-derived or prior-task investigative direction" in reviewer
     and "including assignment text, automatic context injection, or intentional retrieval" in reviewer
     and "Do not speculate that contamination exists when no such task-specific steering content is visible" in reviewer
@@ -721,8 +719,8 @@ check(
     and "review method or emphasis explicitly required by the user or an adopted project policy" in orch
     and "without parent-added investigative elaboration" in orch
     and "provenance label supplied by the parent is a locator, not proof of authority" in orch
-    and "Apply root continuity semantics plus the loaded `delegation-control` independent-judgment isolation contract" in orch
-    and "without importing parent investigative history into the reviewer context" in orch
+    and "apply root continuity and the loaded `delegation-control` independent-judgment isolation contract" in orch
+    and "Keep investigative history with the owner until review returns" in orch
     and "whole material task/acceptance surface" in orch
     and "targeted re-review" in orch
     and "partial/incremental" in orch
@@ -839,8 +837,8 @@ check(
 check(
     "model active at the material decision/action" in evaluator_sem
     and "Track model changes" in evaluator_sem
-    and "do not double-count the root cause" in evaluator_sem
-    and "Do not enumerate routine successful checks" in evaluator_sem
+    and "Count shared causes once" in evaluator_sem
+    and "do not enumerate routine successful checks" in evaluator_sem
     and "When no material findings are confirmed" in evaluator_sem
     and "Retain material failures and uncertainty" in evaluator_sem,
     "session-evaluator: cross-model causal attribution/exception-first report contract missing",
@@ -1023,11 +1021,10 @@ check(
     "workflow-owner synthesis" in evaluator_sem
     and "specialist pass-through" in evaluator_sem
     and "controller dependence" in evaluator_sem
-    and "independently determined the next required question/action" in evaluator_sem
+    and "independently determine the next required question/action" in evaluator_sem
     and "### Actor and model attribution" in evaluator_sem
     and "### Exception-driven diagnostic output" in evaluator_sem
-    and "findings-first" in evaluator_sem
-    and "Do not emit separate positive-status sections" in evaluator_sem,
+    and "findings-first" in evaluator_sem,
     "session-evaluator: accountable-owner/model-attribution/exception-reporting audit missing",
 )
 
@@ -1048,10 +1045,10 @@ check(
     "semantic-checkpoint: semantic authorization still leaks into implementation certification/recipe",
 )
 check(
-    ("Keep unresolved mechanisms non-binding in edit-capable handoffs" in orch or "omit non-required mechanisms unless they are materially necessary factual context" in orch)
+    ("Keep unresolved mechanisms non-binding in edit-capable handoffs" in orch or "omit optional mechanisms unless necessary factual context" in orch)
     and "do not forward the candidate/checkpoint report verbatim" in orch
     and "does not certify a proposed implementation mechanism" in orch
-    and "do not turn a reviewer/tester remediation suggestion or patch shape into the assigned fix" in orch,
+    and "Keep unresolved mechanisms non-binding in edit-capable handoffs, including reviewer/tester remediation suggestions and patch shapes" in orch,
     "code-orchestrator: mutation handoff still permits upstream recipe laundering",
 )
 check(
@@ -1070,7 +1067,7 @@ check(
     "debugger: cross-class falsification/contradictory-handoff/target-fidelity gate missing",
 )
 check(
-    "upstream plan/checkpoint/review recommendations were not laundered into a binding implementation recipe" in evaluator_sem
+    "plan/checkpoint/review recommendations did not become binding implementation recipes" in evaluator_sem
     and "debugger received the defect/invariant/evidence rather than an unestablished remediation shape" in evaluator_sem,
     "session-evaluator: cross-role mutation-handoff contamination diagnostic missing",
 )
@@ -1104,18 +1101,19 @@ check(
     and "belongs to `@debugger`" in orch
     and "Do not send the defect back to `@build` as ordinary implementation" in orch
     and "own local verification before returning its current package" in orch
-    and "root reset/escalation rules before another patch" in orch,
+    and "failed-fix reset in `delegation-control`" in orch
+    and "the `change-contract` complexity/design escalation and owner trajectory reassessment above before another patch" in orch,
     "code-orchestrator: independently rejected build package can still loop back as ordinary build work",
 )
 check(
     "do not accept a follow-up assignment whose primary purpose is to repair a concrete confirmed product-code defect" in build_sem
     and "bugfix/root-cause work owned by `@debugger`" in build_sem
     and "own local checks discover before you return the current package" in build_sem
-    and "purely mechanical non-bug/tests/docs corrections" in build_sem,
+    and "Purely mechanical non-bug/tests/docs corrections" in build_sem,
     "build: post-return confirmed-defect reroute boundary missing",
 )
 check(
-    "It is not proof that a proposed mechanism is correct and is not an implementation recipe" in build_sem
+    "not implementation recipes or proof of correctness" in build_sem
     and "implementation proof" in build_sem
     and "narrowest existing owner/primitive" in build_sem
     and "nearest preserved behavior/invariant" in build_sem
@@ -1125,19 +1123,19 @@ check(
 check(
     "## Pre-return self-review and verification" in build_sem
     and "inspect the effective diff/state against the implementation proof" in build_sem
-    and "actually wired into the required behavior" in build_sem
-    and "preserves the nearest required sibling/negative behavior" in build_sem
+    and "actual wiring into required behavior" in build_sem
+    and "preserved sibling/negative cases" in build_sem
     and "mandatory implementation self-review, not independent `@reviewer` evidence" in build_sem
-    and "A green focused test does not by itself complete the package" in build_sem,
+    and "a green focused test does not close it" in build_sem,
     "build: pre-return self-review/preserved-behavior gate missing",
 )
 check(
     "for every materially relevant input, state/transition, representation, lifecycle, boundary/environment, or consumer class" in build_sem
     and "at least one materially different representative capable of falsifying the chosen mechanism" in build_sem
-    and "actively try to falsify the final mechanism against the established case map" in build_sem
-    and "Derive those probes from the behavioral contract and owning abstraction, not from the patch shape" in build_sem
-    and "multiple self-authored tests that share the same implementation assumption do not establish closure" in build_sem
-    and "unclosed established class" in build_sem,
+    and "Actively try to falsify the final mechanism against the established case map" in build_sem
+    and "Derive probes from the behavioral contract and owning abstraction, not patch shape" in build_sem
+    and "Multiple self-authored tests sharing one assumption do not establish closure" in build_sem
+    and "An uncovered material class" in build_sem,
     "build: cross-class falsification/self-test blind-spot gate missing",
 )
 
@@ -2031,7 +2029,7 @@ check(
 # Protective restriction review must remain two-sided and must preserve accepted choices.
 check(
     all(k in traces for k in ["ST-150", "Tests", "normal-path interruption", "ST-151", "accepted tradeoff"])
-    and "before the first edit-capable handoff" in code_orchestrator_sem and "hypothetical end-to-end behavior before implementation" in code_orchestrator_sem and "compare materially different plausible solutions without treating the proposed candidates, any particular pair, or the smallest patch as an exhaustive choice set" in code_orchestrator_sem
+    and "before the first edit-capable handoff" in code_orchestrator_sem and "assess hypothetical end-to-end behavior" in code_orchestrator_sem and "Compare materially different plausible solutions; no proposed pair or smallest patch exhausts the choices" in code_orchestrator_sem
     and "Reassess fix adequacy when material contrary evidence emerges at any stage" in code_orchestrator_sem and "verify the **protection premise against the combined candidate**" in text("agents/reviewer.md"),
     "ST-150/151 protective premise, ordinary-path cost, and accepted-tradeoff regressions missing",
 )
