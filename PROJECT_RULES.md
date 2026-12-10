@@ -1,0 +1,15 @@
+# Project rules
+
+These rules govern maintenance of this pack, not agent work in an installed target project. Apply them before editing; change them only by an explicit maintainer decision.
+
+1. **Start from evidence.** Change instructions for an observed failure, demonstrated contradiction, or established requirement. Do not add rules for hypothetical problems already covered.
+2. **Check current primary sources first.** Before changing an instruction or integration, check the relevant current developer documentation and upstream behavior. Before a release, refresh the tracked sources in the README. Record applicability and material differences; do not copy vendor advice blindly.
+3. **One meaning, one owner.** Define each obligation once at the narrowest applicable layer. Within a document, remove any sentence or paragraph that repeats a rule without adding a condition, action, exception or consequence.
+4. **Write concise semantic contracts.** Define the required outcome, decision criteria, evidence, constraints and stop conditions in plain English. Preserve the model's freedom to choose valid methods; prescribe procedures only where the contract requires them. Use stable terms and keep examples only when they distinguish a real case. Remove redundant explanations without losing meaning.
+5. **Preserve contracts.** Simplify wording, not behavior. Preserve triggers, required actions, permissions, prohibitions, qualifiers, exceptions, verdicts and consequences. Obtain explicit authority for a behavioral or architectural change.
+6. **Keep context proportional.** Load contracts only when needed. Do not create a new agent, skill, artifact, gate or fixed workflow stage to relocate prose or compensate for ordinary reasoning.
+7. **Preserve independent evidence.** Keep caller and specialist responsibilities, clean independent judgment, mandatory review preflight and acceptance/publication boundaries. Do not convert a report, partial check or passing test into broader proof.
+8. **Maintain one source of truth.** Documentation describes the actual current pack; link to canonical contracts rather than copying them. Keep vendor content intact except for authorized upstream synchronization or necessary documented integration patches.
+9. **Remove proven waste.** Check actual consumers before deleting files, scripts or checks. Remove redundant wording and obsolete tooling, not unique protections. Do not invent eval scenarios, numerical limits or extra ceremonies without approval.
+10. **Compare before and after.** Compare each logical change with its previous meaning and its callers/callees. Preserve previously allowed, required and blocked decisions, exceptions and model discretion in both directions. Maintain existing validation contracts; adjust wording-dependent checks without weakening their purpose. Report checks not run and unresolved differences.
+11. **Finish transparently.** Keep an accumulated findings/disposition record, report all material results and limits, and use the repository PR/release workflow. Editorial completion is not behavioral proof or release readiness.

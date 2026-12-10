@@ -2,13 +2,11 @@
 
 # Contributing to opencode-agents
 
-## Project Context
-Repository: `bashrusakh/opencode-agents` — default branch: `main` — observed commit: `9c7b78dcac2343e6f1af4b8c346779f28ed83c58`.
+## Project rules
 
-Project purpose: Not recorded in the collected context.
+Read [PROJECT_RULES.md](PROJECT_RULES.md) before changing this pack. Its instruction-maintenance rules are mandatory; this file owns contribution and release mechanics.
 
-Facts not found in the repository context:
-- tech\_stack: No explicit language or framework list observed in collected files
+This repository maintains the OpenCode semantic agent pack: shared policy, role prompts, conditional skills, installers, documentation and validation tooling.
 
 ## Branch Model
 Use this stable policy:
@@ -64,11 +62,8 @@ python3 evals/run-release-gates.py
 ```
 
 ## Before Submitting
-**run-release-gates** — working directory `.`; prerequisites: `Python 3`; evidence: `README.md`
 
-```bash
-python3 evals/run-release-gates.py
-```
+- Run the release-gate command above when applicable; report unavailable checks and do not claim readiness.
 - Check git status.
 - Review the full diff.
 - Make sure only intended files are included.
@@ -149,20 +144,9 @@ Project structure changes over time. AGENTS.md and CONTRIBUTING.md are guidance,
 ## Releases
 Every release must include meaningful release notes. Before publishing, check previous notes, review changes since the previous tag, and use actual commits, merged PRs, linked issues, and final code changes. Do not invent features, fixes, impact, or breaking changes. Call out user-visible, breaking, migration, compatibility, security, benchmark/default, and data-format changes when relevant. If a release is created automatically by GitHub Actions, its body must still be reviewed and updated before completion. A GitHub Release with an empty, placeholder, too thin, or unreviewed auto-generated-only body is considered unfinished, even if the tag and assets were created successfully. Before marking release work as done, verify the GitHub Release page contains the correct tag, title, body, and assets.
 
-## Project Structure
-Components and important paths observed in the repository:
-- **AGENTS.md** — (paths: `AGENTS.md`; evidence: `AGENTS.md`)
-- **README.md** — (paths: `README.md`; evidence: `README.md`)
-- **LICENSE** — (paths: `LICENSE`; evidence: `LICENSE`)
-- **docs directory** — (paths: `docs`; evidence: `docs`)
+## Project structure
 
-## Security and Runtime Notes
-Runtime environments: Not recorded in the collected context.
-
-Security notes: Not found in repository.
-
-## Questions / Support
-Not found in repository.
+See [README.md](README.md) for entry points and [technical overview](docs/technical-overview.md) for architecture.
 
 ## License
 `LICENSE` is present in the repository.
