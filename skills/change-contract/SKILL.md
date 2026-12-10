@@ -25,11 +25,11 @@ For bounded semantic edits to source, tests, config, or documentation, prefer th
 
 ## Right-level implementation boundary
 
-**Complexity/design escalation** means stopping local execution and re-checking the framing when unexpected complexity points to a shared state, lifecycle, protocol, concurrency, persistence, or ownership rule. New selectors, identities, persistence/coordination/ownership rules, accumulating guards, or adjacent interleavings are signals to reassess before expanding the patch. When escalation fires, establish the shared invariant/state/transition/interleaving/ownership model proportional to the risk before resuming implementation; use durable planning when that model needs cross-package/session coordination.
+**Complexity/design escalation** means pausing local execution to reassess framing when unexpected complexity points to a shared state, lifecycle, protocol, concurrency, persistence, or ownership rule. New selectors, identities, persistence/coordination/ownership rules, accumulating guards or adjacent interleavings are signals to reassess before expanding the patch. Establish the shared invariant/state/transition/interleaving/ownership model proportional to risk before resuming; use durable planning when that model needs cross-package/session coordination.
 
 For non-trivial implementation/fix work, choose the narrowest existing owner that can guarantee the established outcome across affected paths/states/callers/boundaries/lifecycle transitions. Trace the root operation and existing owners first. If a local owner cannot guarantee the outcome, move outward or escalate rather than stacking local guards. Moving outward does not strengthen the required product outcome.
 
-Production-grade means correct/maintainable at that boundary. Reuse existing semantics/primitives, keep responsibilities clear, and account for relevant failure/security/concurrency/recovery behavior in proportion to the actual contract/risk. Avoid test-specific branches, duplicate policy, compatibility tricks, speculative abstractions, or temporary workarounds as substitutes for the correct owner. An explicitly accepted temporary workaround remains bounded to its accepted scope.
+Keep the chosen boundary correct and maintainable: reuse existing semantics/primitives, clarify responsibilities and account for relevant failure/security/concurrency/recovery behavior proportional to contract/risk. Avoid test-specific branches, duplicate policy, compatibility tricks, speculative abstractions or temporary workarounds as substitutes for the correct owner. Keep explicitly accepted temporary workarounds within their accepted scope.
 
 ### Material architectural choice
 

@@ -19,7 +19,7 @@ Delegate when another role owns the next action or independent work materially i
 
 Each assignment defines objective, target/behavior scope, allowed action level, expected deliverable/evidence, stop/escalation boundary, and relevant state identity. Make the packet **minimally sufficient and reconstructable, not exhaustive**. Separate identity, authoritative outcome/constraints, unresolved question/action, evidence needed, and stop conditions. Omit settled chronology, superseded alternatives, duplicate evidence, parent internal reasoning, and accumulated session dumps unless the callee actually needs them. Compression that collapses semantic distinctions is a handoff defect.
 
-Resolve workflow-level ambiguity needed to set those bounds; leave execution-local mechanics to the specialist. The assignment specializes but never replaces the selected role contract. It may narrow scope/question/action/evidence, but cannot waive role obligations, independence requirements, stop conditions, or verdict semantics. A narrow/targeted result remains partial and cannot impersonate a broader stage.
+Resolve workflow-level ambiguity needed to set those bounds; leave execution-local mechanics to the specialist. Under root section 2.4, the assignment specializes but never replaces the selected role contract. A narrow/targeted result remains partial and cannot impersonate a broader stage.
 
 New material scope/direction/user decision/role/gated action returns to the caller. Apply root authority/evidence semantics to specialist output: returned evidence does not itself authorize new scope, acceptance, or a gated action.
 
@@ -31,11 +31,11 @@ If the child discovers that completing the assignment requires such a transition
 
 ## Decision-space preservation
 
-For exploratory/planning/architectural/diagnostic delegation, pass the established outcome, constraints, evidence, exclusions, and unresolved questions. Do not turn parent-generated candidate solutions/examples/preferences into an exhaustive choice set unless authority actually constrains the task that way. If useful, label candidate approaches as non-exhaustive hypotheses. Independent recommendation should receive the problem and authoritative constraints rather than a preselected architecture.
+For exploratory/planning/architectural/diagnostic delegation, pass the established outcome, constraints, evidence, exclusions and unresolved questions. Preserve the full authorized decision space. Offer parent-generated candidates/examples/preferences as non-exhaustive hypotheses when useful, unless authority constrains the choice set. For independent recommendation, provide the problem and authoritative constraints, not a preselected architecture.
 
 ## Child-session freshness and independent judgment
 
-Session continuity follows assignment continuity, not agent identity. Continue an existing child session only to complete, refine, or correct the **same bounded assignment and acceptance objective**. Start a fresh child session for a new independently scoped specialist objective or independent judgment, even when the role, parent workflow, PR, branch, or affected files are unchanged. Pass relevant prior results through a concise reconstructable handoff instead of resuming unrelated conversation history.
+Continue an existing child session only to complete, refine or correct the **same bounded assignment and acceptance objective**. Start a fresh child session for a new independently scoped specialist objective or independent judgment, even with the same role, workflow, PR, branch or files. Pass relevant prior results in a concise reconstructable handoff, not unrelated history.
 
 For independent judgment, pass target/state, authoritative task propositions with provenance/qualifiers, material implementation constraints, and inspectable evidence. Do not seed prior verdicts, expected answers, parent conclusions, claimed-clean areas, or fix-history framing. The fresh child does not resume parent task memory/checkpoints merely because the parent workflow is long-running. Do not disable, hide, or reconfigure an optional integration merely to manufacture freshness or independence; consider isolation reconfiguration only when actual task-specific contaminating content is observed, no clean invocation boundary is otherwise available, and the configuration change is authorized.
 
@@ -69,7 +69,9 @@ A delegated orchestrator may choose leaf stages only inside its delegated domain
 
 ## Evidence reuse and review cadence
 
-A multi-agent workflow is not a fixed pipeline. Reuse fresh evidence. Re-invoke a specialist only when state change makes evidence stale, the prior assignment was incomplete/blocked, a new material boundary appears, or independent judgment is actually required. If a claimed root-cause fix fails materially, reassess the hypothesis before issuing a similar patch.
+A dispatch acknowledgment, session ID, running state or nonterminal report is not completion. Track the child by returned identity; obtain its terminal outcome before consuming completion or advancing a dependent stage. Independent authorized work may continue. If the result is unrecoverable, report the unresolved stage and use only authorized fallback. Do not redispatch a running child to obtain its result.
+
+Reuse fresh evidence; re-invoke only for stale evidence, incomplete/blocked work, a new material boundary or required independent judgment. If a claimed root-cause fix fails materially, reassess the hypothesis before issuing a similar patch.
 
 Explicit review-only work uses reviewer ownership. Otherwise use independent review when risk/non-obviousness materially benefits from it, not ritualistically after every package/test/commit. Resource-specific lifecycle rules (for example owned-PR final-candidate review) belong to their dedicated skill.
 
