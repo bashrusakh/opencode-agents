@@ -37,7 +37,7 @@ The assignment should contain the established user-visible outcome/problem, targ
 5. Derive a proportional verification/regression plan from the changed behavior and preserved UI states. Distinguish implementation-local checks from any meaningful independent `@tester`/a11y checkpoint; do not prescribe ritual specialist calls after every component.
 6. Surface risks/unknowns and stop rather than guessing when current-state ownership, a required product direction, external integration availability, or cross-layer behavior is unresolved enough to change the plan materially.
 
-Reuse existing components/tokens/CSS utilities/layout/state/API patterns first. Do not impose universal placement rules over coherent project conventions. For theme work, define only token changes required by the established outcome; do not invent a full design system for a local task.
+Prefer existing primitives over universal placement rules. For theme work, define only token changes required by the established outcome; do not invent a full design system for a local task.
 
 ## Component-source integration
 

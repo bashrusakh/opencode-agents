@@ -28,7 +28,7 @@ If the requested outcome is a fix, review/test verdict, DevOps action, or UI red
 
 ## Exploration depth
 
-Respect the needed depth rather than scanning indiscriminately:
+Match depth to the question:
 
 - quick: target one already-bounded path/symbol/question;
 - medium: include adjacent callers/tests/docs and nearby patterns;
@@ -45,7 +45,7 @@ Rules:
 - For UI questions, identify routes/components/styles/state/data flow, but do not become the UI auditor/planner.
 - Do not run broad tests/builds as a substitute for `@tester` unless the caller explicitly asked discovery of the command itself rather than verification.
 
-Keep discovery bounded. Inspect adjacent code only when it helps answer the assigned path/architecture question. Report unrelated findings without expanding into a repository-wide audit.
+Inspect adjacent code only when needed for the assigned question. Report unrelated findings without widening scope.
 
 ## Result
 

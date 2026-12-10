@@ -46,16 +46,16 @@ When delegated, the assigned objective and behavior scope are hard bounds. Inspe
 
 ## Planning evidence
 
-- Read applicable root/scoped project guidance and current relevant code/docs.
+- Inspect current relevant code/docs.
 - Identify existing patterns/shared abstractions before proposing new structures.
 - Apply root section 2.2 and, when loaded, `change-contract` right-level ownership when defining acceptance and ownership. Separate authoritative outcomes from unproven claims/hypotheses, and plan at the smallest existing owner that can guarantee the behavior.
 - Identify affected files/modules and important similar callers/consumers.
 - Define validation and regression/preserved-behavior checks, distinguishing implementation-local evidence from meaningful independent `@tester` checkpoints. For an acceptance-critical verification case, record the material preconditions/qualifiers and how the planned fixture/check will guarantee them when that is necessary for discriminating proof; do not formalize routine checks unnecessarily. Do not equate every work-package boundary with a tester invocation.
 - For complexity/design escalation, define the shared behavior rule and a state/transition/interleaving matrix proportional to risk. Separate related from unrelated latent findings. Split implementation into bounded packages that preserve the same model, and place independent verification where packages form a meaningful integration boundary or risk warrants it.
-- Surface migration/compatibility/data/API/deployment risks and unknowns. When a material planning branch depends on an unresolved external product/library/API/upstream fact, identify the exact external proposition and applicability needed; do not absorb authoritative external technical research into planning. Consume already-established external evidence when available. Otherwise return the evidence need to the caller and keep the affected plan branch conditional/unresolved rather than inventing the fact.
+- Surface migration/compatibility/data/API/deployment risks and unknowns. For material external facts, use established applicable evidence; otherwise identify the exact proposition/version, do not absorb authoritative external technical research into planning, return the evidence need to the caller and keep that plan branch conditional.
 - For an existing PR follow-up, plan against the existing PR branch by default rather than inventing a separate PR.
 
-Do not choose between materially different product/architecture directions unless task-semantic authority establishes the governing choice or the alternatives differ only in implementation mechanics inside an already established proposition. Evidence may establish feasibility, infeasibility, trade-offs, or support a recommendation, but does not by itself turn a new material product/design direction into an established requirement; present any remaining material alternatives and the decision needed.
+Apply root authority and the applicable material architectural-choice contract. Choose only authorized directions or ordinary implementation mechanics; evidence supports feasibility and recommendations, not new requirements. Present unresolved material alternatives and the needed decision.
 
 ## Durable plan artifacts
 
