@@ -30,7 +30,7 @@ Keep **adjudicated findings settled across later review rounds** when the govern
 
 Close correction/stabilization only when the workflow owner has established that the known blocking set is resolved or evidentially rejected, related findings sharing an owner/invariant have been synthesized rather than queued as isolated patches, no open material authority/model question makes the next correction speculative, affected verification is current enough for the combined state, and the current repository state is actually intended as the final content candidate. Only then freeze the exact state and enter the Candidate HEAD sequence.
 
-If the next final whole-PR review finds a materially related blocker in the same owner/invariant family, reopen correction/stabilization and perform the required owner reassessment before promoting another Candidate HEAD. A demonstrably independent defect may be corrected without manufacturing a trajectory problem, but it still remains inside correction/stabilization until the combined state is closed. Final whole-PR review judges the stable Candidate produced by stabilization, not an iterative discovery step after every local fix.
+If the next final whole-PR review finds a materially related blocker in the same owner/invariant family, reopen correction/stabilization and perform the required owner reassessment before promoting another Candidate HEAD. A demonstrably independent defect may be corrected without manufacturing a trajectory problem, but it still remains inside correction/stabilization until the combined state is closed. Final whole-PR review is the exit gate from stabilization, not an iterative discovery step after every local fix.
 
 ## Candidate HEAD
 

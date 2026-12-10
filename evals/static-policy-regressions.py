@@ -438,7 +438,7 @@ check(
     "## Correction / stabilization" in pr_readiness_sem
     and "not Candidate HEADs merely because they are committed, locally green, independently spot-checked, or targeted-re-reviewed" in pr_readiness_sem
     and "Do not invoke final whole-PR review merely because an individual correction batch ended" in pr_readiness_sem
-    and "Final whole-PR review judges the stable Candidate produced by stabilization" in pr_readiness_sem,
+    and "Final whole-PR review is the exit gate from stabilization" in pr_readiness_sem,
     "pr-readiness: correction/stabilization boundary missing",
 )
 check(
@@ -458,9 +458,9 @@ check(
 # v31.1: producer completion cannot widen consumer/owner closure beyond returned evidence.
 manual = text("docs/semantic-design-manual.md")
 check(
-    "its closure claim as evidence, not workflow state" in code_orchestrator_sem
+    "its closure conclusion as a proposition-scoped claim, not workflow state" in code_orchestrator_sem
     and "closure surface claimed" in code_orchestrator_sem
-    and "assignment and evidence returned" in code_orchestrator_sem
+    and "assignment and evidentiary surface actually returned" in code_orchestrator_sem
     and "Producer completion and parent acceptance are separate" in code_orchestrator_sem
     and "Keep the broader claim unresolved" in code_orchestrator_sem,
     "code-orchestrator: returned closure claim/evidence breadth adjudication missing",
@@ -475,7 +475,7 @@ check(
 repository_workflow_sem = text("skills/repository-workflow/SKILL.md")
 check(
     "Representative examples, local green checks" in code_orchestrator_sem
-    and "cannot establish broader domain/owner/invariant closure without discriminating evidence" in code_orchestrator_sem,
+    and "cannot establish broader domain/owner/invariant closure without evidence discriminating that broader proposition" in code_orchestrator_sem,
     "code-orchestrator: unqualified producer certainty can still launder representative evidence into broad closure",
 )
 check(

@@ -63,7 +63,7 @@ python3 evals/run-release-gates.py
 
 ## Before Submitting
 
-- Run the release-gate command above when applicable; report unavailable checks and do not claim readiness.
+- Run the release-gate command above; report unavailable checks and do not claim readiness.
 - Check git status.
 - Review the full diff.
 - Make sure only intended files are included.

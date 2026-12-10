@@ -47,7 +47,7 @@ After a material specialist result or other evidence-bearing state change, and b
 
 A specialist's recommended role, stage or fix is input, not a workflow transition by itself. Do not forward it on reputation or local plausibility. Skip extra calls when authority and primary evidence already settle the next decision.
 
-Treat a focused/slice-limited/qualified result at its actual scope and its closure claim as evidence, not workflow state. Producer completion and parent acceptance are separate. Compare the closure surface claimed with the assignment and evidence returned. Representative examples, local green checks or tests sharing one assumption cannot establish broader domain/owner/invariant closure without discriminating evidence. Keep the broader claim unresolved while a material class, coverage gap, residual risk or ownership/model question remains. Preserve root evidence states and authorized intermediate milestones.
+Treat a focused/slice-limited/qualified result at its actual scope and its closure conclusion as a proposition-scoped claim, not workflow state. Producer completion and parent acceptance are separate. Compare the closure surface claimed with the assignment and evidentiary surface actually returned. Representative examples, local green checks or tests sharing one assumption cannot establish broader domain/owner/invariant closure without evidence discriminating that broader proposition. Keep the broader claim unresolved while a material class, coverage gap, residual risk or ownership/model question remains. Preserve root evidence states and authorized intermediate milestones.
 
 Keep the pass proportional: a confirmed isolated bug may need only brief reconciliation. Do not require certainty or recurse into self-review. Do not invoke an independent controller merely to avoid making an ordinary workflow-owner decision. Route the remaining fact, authority, user choice or trajectory question to its owner.
 
@@ -55,21 +55,21 @@ Use root communication and `workflow-control` Update format: show workflow state
 
 ## Routing and delegation
 
-Use the loaded `delegation-control` handoff contract. Add only needed workflow-specific reconstruction state: current diff/candidate/resource, authoritative target ref + fresh SHA, applicable edit baseline and material owner hypotheses/evidence, clearly distinguished from requirements.
+Use the loaded `delegation-control` handoff contract. Add only needed workflow-specific reconstruction state: current diff/candidate/resource, authoritative target ref + fresh SHA, intended mutation baseline when applicable and material owner hypotheses/evidence, clearly distinguished from requirements.
 
 Apply the loaded `delegation-control` decision-space preservation rule: provide established outcomes, constraints and the unresolved question, not an exhaustive parent-selected solution set or local implementation recipe. Let specialists inspect nearby files, callers and mechanics.
 
 Route by the next action under the loaded `delegation-control` routing map, not wording or a fixed sequence. The code workflow adds these discriminators:
 - use `@explore` when discovery/architecture mapping is the requested deliverable or materially broad/ambiguous scope or multiple owners must be mapped before safe mutation. Unknown file names alone are not a trigger; bounded implementers inspect their own nearby code. Reuse a current map until code/history/scope makes it stale;
-- use `@debugger` for root-cause bugfix/failure work, `@build` for bounded non-bug implementation or test/doc edits unless part of a debugger-owned fix. Discover/reproduce only as needed. For diagnosis-only, report the cause or unresolved hypothesis, evidence and supported fix direction; do not mutate. Test/doc work cannot expand into product-code changes without authority;
+- use `@debugger` when a root-cause fix is requested, `@build` for focused settled non-bug implementation or test/doc edits unless part of a debugger-owned fix. Discover/reproduce only as needed. For diagnosis-only, report the cause or unresolved hypothesis, evidence and supported fix direction; do not create repository changes. Test/doc work cannot expand into product-code changes without authority;
 - use `@project-planner` for material architecture alternatives, an explicit shared state/invariant model when planning is useful, or durable coordination;
 - for independent controllers, review and verification use their dedicated activation sections below, not another routing predicate.
 Other routes follow `delegation-control`.
 
 Add role-specific evidence to the shared packet:
-- `@debugger`: exact symptom/reproduction or strongest failure evidence and governing expected behavior/invariant;
+- `@debugger`: exact symptom/reproduction or strongest current failure evidence, governing expected behavior/invariant, affected behavior boundary and target/mutation identity; suspected root cause/remediation remains non-binding unless independently established as a constraint;
 - `@devops`: operational symptom, target environment and exact authorized mutation scope;
-- `@librarian`: external proposition, named target, material version/range/environment or permission to establish it from direct metadata, and source/applicability boundary; not local usage tracing, implementation architecture or local diagnosis from a suspected upstream bug.
+- `@librarian`: bounded external research proposition, named external target, material version/range/environment or permission to establish it from direct metadata, allowed source/evidence scope and stop/applicability boundary; not local usage tracing, implementation architecture or local diagnosis from a suspected upstream bug.
 - `@general`: one bounded unmatched research question and allowed evidence/source scope; stop when another specialist owns the substantive stage.
 Specialists may inspect adjacent evidence but must return adjacent bugs, design choices, dependency problems, scope expansion, user decisions or publication needs rather than absorb them.
 
@@ -81,7 +81,7 @@ Use `delegation-control` for delegated domains and generation limits. Generic mu
 
 For non-trivial implementation, establish the end-to-end acceptance condition and nearest preserved invariant at the requested outcome boundary even in a single-stage workflow; apply root section 2.2.
 
-For non-trivial fixes, judge the **correct fix** by end-to-end acceptance, not fidelity to initial diagnosis, mechanism, scope or architecture. **Before committing to design/scope and before the first edit-capable handoff**, when material uncertainty could affect correctness (including interacting remedies, safeguards or ownership), assess hypothetical end-to-end behavior under root section 2.2. Compare materially different plausible solutions; no proposed pair or smallest patch exhausts the choices. Check the causal failure, invariants and normal paths. For safeguards, test whether the causal fix already removes the hazard. Use code/flow evidence and concrete triggers, not assumed frequency. A required mechanism constrains the choice, not its adequacy.
+For non-trivial fixes, judge the **correct fix** by end-to-end acceptance, not fidelity to initial diagnosis, mechanism, scope or architecture. **Before committing to design/scope and before the first edit-capable handoff**, when material uncertainty could affect correctness (including interacting remedies, safeguards or ownership), assess hypothetical end-to-end behavior under root section 2.2. Compare materially different plausible solutions; no proposed pair or smallest patch exhausts the choices. Check that the candidate addresses the causal failure, preserves affected invariants and does not add unjustified ordinary-path restrictions. For safeguards, test whether the causal repair already removes its premise. Use code/flow evidence and concrete triggers, not assumed frequency. A required mechanism constrains the choice, not its adequacy.
 
 Before a material candidate, checkpoint or edit-capable handoff, reconcile its delta with the strongest authoritative task/specification source under root section 2.2, preserving root-owned proposition/evidence classes and qualifiers. A parent-generated technical inference or one-layer compatibility observation is not preserved end-to-end behavior, `preserve`/`required`, or a test oracle without authority or discriminating system evidence. Keep unresolved mechanisms non-binding in edit-capable handoffs, including reviewer/tester remediation suggestions and patch shapes.
 
@@ -89,7 +89,7 @@ Before widening work or dispatching downstream fixes, establish necessity agains
 
 ### Reassess the working model
 
-**Reassess fix adequacy when material contrary evidence emerges at any stage**: remaining failure, violated acceptance/invariant, normal-path regression or accumulating wrong-owner workarounds. One valid prospective counterexample suffices despite matching the plan/tests. Reopen only challenged premises (interpretation, specification, cause, contract, fix level, scope, ownership) and compare alternative remedies at the level needed for a correct fix. Use root section 2.2 and `change-contract` Right-level implementation boundary/Material architectural choice: necessary wider technical ownership may proceed within authority; obtain a user decision before altering binding exclusions, mechanisms, behavior or user-owned choices. Preserve accepted tradeoffs until their owner revises them; no extra gate for ordinary scoped fixes.
+**Reassess fix adequacy when material contrary evidence emerges at any stage**: remaining failure, violated acceptance/invariant, normal-path regression or accumulating wrong-owner workarounds. One valid prospective counterexample suffices despite matching the plan/tests. Reopen only challenged premises (interpretation, specification, cause, contract, fix level, scope, ownership) and compare alternative remedies at the level needed for a correct fix. Use root section 2.2 and `change-contract` Right-level implementation boundary/Material architectural choice: necessary wider technical ownership may proceed within authority; before altering binding exclusions, mechanisms, behavior or user-owned choices, present the evidence, viable alternatives, consequences, and exact decision under User decisions. Keep explicit requirements binding until revised by their owner; do not reopen knowingly accepted tradeoffs or create a planning/gate stage for ordinary adequately scoped fixes.
 
 When the loaded `delegation-control` failed-fix reset condition fires, recheck reproduction, assumptions, ownership/call path, environment, and fix level. Escalate to design/state/invariant analysis only when evidence warrants it.
 
@@ -112,7 +112,7 @@ When `change-contract` complexity/design escalation fires, stop isolated patches
 
 ## Independent controllers
 
-For either controller, pass known parent and material child session IDs and known completeness status; do not discover IDs merely for the handoff. Use a fresh child for each candidate/transition judgment, including after blockers or candidate changes. Never seed a verdict. The owner consumes the bounded result.
+For either controller, pass the current parent session ID and known material child-session IDs and completeness status; do not discover IDs merely for the handoff. Use a fresh child for each candidate/transition judgment, including after blockers or candidate changes. Never seed a verdict. The owner consumes the bounded result.
 
 ### Pre-mutation semantic checkpoint
 
@@ -126,7 +126,7 @@ When reconciliation already establishes that a genuinely user-owned choice or ap
 
 Do **not** invoke the checkpoint merely because strong repository evidence changes a technical owner, fix level, abstraction, invariant representation or necessary implementation scope while preserving established outcome/authority. Invoke only if the change settles/alters a material semantic proposition with unresolved authority or policy requires it. Do not add discovery merely to trigger a checkpoint.
 
-Pass **owner reconciliation performed**, the exact unresolved proposition or policy gate, strongest authority/evidence and conflict/qualifiers, proposed mutation boundary, and why the owner cannot safely settle the authority relation directly or which independent gate applies. Prior checkpoint reasoning is diagnostic evidence, not authority.
+Pass **owner reconciliation performed**, the exact semantic proposition with unresolved authority or subject to a policy gate, strongest known authority/evidence and conflict/qualifiers, proposed mutation boundary, and why the owner cannot safely settle the authority relation directly or which independent gate applies. Prior checkpoint reasoning is diagnostic evidence, not authority.
 
 Consume the result by meaning:
 
@@ -145,7 +145,7 @@ Invoke a fresh `@trajectory-auditor` only when an **exact longitudinal question 
 - the owner already materially reset the strategy once and new evidence destabilizes the revised model again;
 - a high-impact terminal/readiness/publication claim still has unresolved longitudinal uncertainty after the owner pass.
 
-Pass the anchor and unresolved decisions; material transitions (`evidence -> interpretation/hypothesis -> action/handoff -> scoped result -> end-to-end acceptance effect`); **owner reassessment performed**, current model and material alternatives including weakened/rejected ones; exact unresolved question and why available primary evidence could not safely resolve it (or the explicit user request and bounded question); proposed next transition. The packet is a workflow-owner report, not proof.
+Pass the anchor and unresolved decisions; material transitions (`evidence -> interpretation/hypothesis -> action/handoff -> scoped result -> end-to-end acceptance effect`); **owner reassessment performed**, current model and material alternatives including weakened/rejected ones; exact unresolved trajectory question and why available primary evidence could not safely resolve it (or the explicit user request and bounded question); proposed next transition. The packet is a workflow-owner report, not proof.
 
 Consume the result without transferring workflow ownership:
 
@@ -177,15 +177,15 @@ Preserve the root section 2.2 **contemporaneous provenance receipt** in the retr
 
 Apply the loaded `delegation-control` review activation/cadence contract. When its risk-based review condition fires in a code workflow, prefer a stable diff; security, auth, data, persistence, API/schema, concurrency, shared state, multi-caller behavior, and similarly non-obvious changes are typical cases where independent judgment materially helps.
 
-For a fresh whole-change/final reviewer judgment, apply root continuity and the loaded `delegation-control` independent-judgment isolation contract. Supply exact target/state, authoritative propositions/provenance spanning the whole material task/acceptance surface, binding constraints and publication artifacts under review. State judgment purpose and downstream decision boundary separately from target identity. Supply what must be true, why authoritative, and what state is reviewed; reviewer derives where risk exists and how to investigate it. For an explicitly chosen mechanism, label only that exact proposition as an `implementation constraint`, not proof of adequacy or accepted collateral degradation.
+For a fresh whole-change/final reviewer judgment, apply root continuity and the loaded `delegation-control` independent-judgment isolation contract. Supply exact reviewed target/state identity (Base/Candidate identity for PRs), authoritative task-contract propositions with recoverable provenance spanning the whole material task/acceptance surface, binding constraints and publication artifacts under review. State judgment purpose and downstream decision boundary separately from target identity. Supply what must be true, why authoritative, and what state is reviewed; reviewer derives where risk exists and how to investigate it. Do not seed a fresh whole-change reviewer with prior investigative direction under the loaded isolation contract. For an explicitly chosen mechanism, label only that exact proposition as an `implementation constraint`, not proof of adequacy or accepted collateral degradation.
 
 Do not seed parent-derived investigative direction, regardless of wording, placement, formatting, or label: prior findings/verdicts, fix history, suspected weak points/risk rankings, expected findings/conclusions, selected implementation surfaces, investigation order, coverage decomposition, suggested probes/edge cases/test/stress recipes, claimed-clean areas or CI/test pass/fail framing. Use exact Base/Candidate rather than parent-selected subsets. Keep investigative history with the owner until review returns.
 
 Pass a review method or emphasis explicitly required by the user or an adopted project policy only with exact authority/provenance, without parent-added investigative elaboration; it is additive/non-exhaustive unless authority says otherwise. A provenance label supplied by the parent is a locator, not proof of authority. Leave unrecoverable material authority unresolved. For targeted re-review, pass known findings and needed reproductions; its verdict stays partial/incremental.
 
-An explicit requirement to use managed OCR changes the review **method/evidence source**, not the role that owns the review. When a whole-change/final review belongs to `@reviewer`, pass the OCR requirement into that reviewer assignment; the workflow owner must not substitute a direct OCR call for the reviewer stage. If managed OCR is unavailable or explicitly waived, only that managed method is unavailable/waived; any separately required `@reviewer` stage remains required unless governing authority separately changes it.
+Managed OCR does not create or transfer review ownership: an explicit requirement to use managed OCR changes the review **method/evidence source**, not the role that owns the review. When a whole-change/final review belongs to `@reviewer`, pass the OCR requirement into that reviewer assignment; the workflow owner must not substitute a direct OCR call for the reviewer stage. If managed OCR is unavailable or explicitly waived, only that managed method is unavailable/waived; any separately required `@reviewer` stage remains required unless governing authority separately changes it.
 
-Reuse reviewer evidence under `delegation-control` and the owner pass above; invalidate it when content/history changes the reviewed boundary or a materially new review question appears. A review may support a downstream transition, but is not authorization for that transition; apply the gate's remaining prerequisites.
+Reuse reviewer evidence under `delegation-control` and the owner pass above; invalidate it when content/history changes the reviewed boundary or a materially new review question appears. A review pass may be evidence for a later downstream transition, not authorization for it; the workflow owner separately satisfies the applicable gate.
 
 For whole-change gating keep **structural change-set coverage**, **authoritative acceptance-model coverage**, and **executable acceptance proof** separate. Missing evidence remains missing, and omitted material acceptance semantics prevent a whole-scope semantic verdict. Apply the actual downstream gate's evidence requirements; for owned-PR Ready, consume the explicitly deferred executable/live proof exception in `pr-readiness` rather than extending it to other gates.
 
@@ -214,7 +214,7 @@ When a returned implementation package is later rejected by valid independent ev
 
 When an active owned-PR workflow receives final whole-review `changes required`, consume `pr-readiness` **Correction / stabilization**. A completed specialist package is evidence within stabilization, not a Candidate-promotion event by itself; use the review cadence and stable Candidate boundary defined by that skill.
 
-For the related-blocker reopen condition in `pr-readiness`, apply the owner reassessment above before another Candidate promotion; do not turn whole-review into a `fix -> review -> fix -> review` discovery loop.
+For the related-blocker reopen condition in `pr-readiness`, reopen the correction set and apply the owner reassessment above before another Candidate promotion; do not turn whole-review into a `fix -> review -> fix -> review` discovery loop.
 
 For an owned PR, apply settlement/reopen rules in `pr-readiness` to the blocking correction set; keep the complete findings/dispositions for synthesis and reporting, not in fresh reviewer assignments.
 

@@ -1058,7 +1058,7 @@ This manual synthesizes the reference set already tracked by the OpenCode Agent 
 ### DeepSeek Harness
 
 - Code-review skill: https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/skills/dsh-code-review/SKILL.md
-- Documentation/prose skill (historical audited reference): https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/skills/dsh-doc/SKILL.md
+- Documentation/prose skill (versioned historical copy of the audited skill; exact audit revision not established): https://github.com/deepseek-ai/deepseek-harness/blob/aea077ac75469aa82e961f7956c9851e9efab5d3/.agents/skills/dsh-doc/SKILL.md
 - Current prose standard: https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/skills/dsh-prose-standard/SKILL.md
 - Current documentation-writing skill: https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/skills/dsh-doc-writing/SKILL.md
 - Skill-system design note: https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/notes/archived/feature/2026-07-05-skill-system.md
