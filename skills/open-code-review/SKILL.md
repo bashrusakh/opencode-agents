@@ -63,6 +63,27 @@ ocr review --audience agent --background-file /path/to/context.md [user-args]
 
 Only one diff mode may be used: either range mode (`--from` with optional `--to`) or `--commit`; these modes are mutually exclusive.
 
+### GitHub PR Targets
+
+A PR number or URL identifies a pull request, not the current local branch.
+Use the authoritative PR target resolved by the host workflow, including the
+canonical URL and exact base/head commit SHAs. For an authorized native range
+review, use those SHAs as `--from` and `--to` in the verified repository or
+isolated snapshot; do not substitute `main`, `HEAD`, or a guessed branch.
+Check that the range matches the host-owned PR scope and recheck the remote
+base/head after the run. Report the reviewed SHAs and whether the PR has
+changed; do not present a stale result as current.
+
+Upstream also ships a dedicated `review_pr.py` helper, which is not bundled
+with this skill. Do not fetch or invoke it implicitly. Its isolated PR mode
+uses trusted built-in and user rules, not PR-supplied rules, requires default
+OCR storage (`OCR_HOME` unset or empty), and stops on configured MCP servers
+or changes to Git filtering metadata. A native range invocation is not a
+substitute for those safeguards. Use it for a PR only when the host workflow
+has established a trusted execution/configuration boundary; otherwise report
+managed PR review as unavailable. Do not bypass a policy stop or execute
+untrusted PR code. Do not change or clean up the user's worktree.
+
 ### Behavior and Impact Analysis
 
 For a fresh commit or range review (`--commit` or `--from`), run Review and
@@ -94,13 +115,8 @@ ocr review --audience agent --output /tmp/ocr_out.txt -b "context" [user-args]
 
 An empty output path or `-` means stdout. A real output file is created lazily, so a failed run does not truncate an existing file before the first write.
 
-If `--output` fails specifically with `unknown flag: --output`, the installed CLI predates that flag. Do not silently fall back to potentially truncated stdout. Ask whether to upgrade with:
-
-```bash
-npm i -g @alibaba-group/open-code-review@latest
-```
-
-After an approved successful upgrade, rerun with `--output`.
+If a required flag is not recognized, use the Troubleshooting guidance. Do
+not silently remove it or fall back to potentially truncated stdout.
 
 ### Model and Review Controls
 
@@ -118,7 +134,6 @@ Use these when the task or environment needs them:
 - `--max-tokens-budget <n>` — total input+output token budget for the review; `0` means unlimited
 - `--analysis` — run behavior/impact Analysis alongside Review for supported fresh commit/range targets; see the mode restrictions above
 - `--analysis-max-tokens-budget <n>` — separate soft token limit for Analysis only; `0` means unlimited, and usage is reported in `analysis_meta.usage`
-- `--tools <path>` — override the embedded tools configuration with a JSON tools config
 - `--preview` / `-p` — show what would be reviewed without running the LLM
 
 `--max-tokens-budget` is checked before every LLM round, not only when dispatching a new group. A subtask already over budget gets one bounded final round to submit findings and is reported as `failed(budget)`; no further subtasks are dispatched, and partial results are still published.
@@ -142,13 +157,21 @@ ocr session compare <before-session-id> <after-session-id>
 
 `ocr session` also accepts the alias `ocr sessions`; `list` accepts `ls`, and `compare` accepts `diff`.
 
-A session ID from `ocr session list` can be passed to `ocr review --resume <session-id>`, but review resume is supported only for explicit range or commit review. Workspace resume is not supported.
+Resume an interrupted review with `--resume <session-id>` using the original
+repository, target mode, and compatible saved session. Range and commit
+reviews must match the original revisions. Workspace resume is supported
+when the parent run has a manifest and both the base commit and the selected
+uncommitted source changes still match the original run. Keep the worktree
+unchanged throughout the resumed run; workspace input is not sealed against
+concurrent edits. If the CLI rejects the session or input identity, report
+that rejection rather than resuming against a different target.
 
 Valid patterns:
 
 ```bash
 ocr review --audience agent --from main --to feature --resume <session-id>
 ocr review --audience agent --commit abc123 --resume <session-id>
+ocr review --audience agent --resume <session-id>
 ```
 
 Do not use `--resume` with `--preview`.
@@ -158,18 +181,37 @@ Do not use `--resume` with `--preview`.
 | User says | Command to run |
 |-----------|---------------|
 | "review my changes" / "review the working copy" | `ocr review --audience agent -b "context"` |
-| "review this PR" / "review feature branch" | `ocr review --audience agent -b "context" --from main --to <branch> --analysis --format json` |
+| "review this PR" | Resolve and verify the exact PR target; see GitHub PR Targets before running native OCR. |
+| "review feature branch" | `ocr review --audience agent -b "context" --from <base> --to <branch> --analysis --format json` |
 | "review the current branch against main" | `ocr review --audience agent -b "context" --from main --analysis --format json` |
 | "review commit abc123" | `ocr review --audience agent -b "context" --commit abc123 --analysis --format json` |
 | "review with a specific model" | `ocr review --audience agent --provider <provider> --model <model> -b "context"` |
 | "resume that branch review" | `ocr review --audience agent --from <from> --to <to> --resume <session-id>` |
+| "resume that commit review" | `ocr review --audience agent --commit <ref> --resume <session-id>` |
+| "resume that workspace review" | `ocr review --audience agent --resume <session-id>` (unchanged input required) |
 | "what would be reviewed?" | `ocr review --preview` |
 
 **On failure:** If `ocr review` exits non-zero (for example because an LLM connection fails), do not retry blindly. Match the failure to the Troubleshooting guidance before rerunning.
 
-### Step 3: Report
+### Step 3: Verify and Report
 
-OCR output includes structured `severity` (`critical` / `high` / `medium` / `low`) and `category` (`bug` / `security` / `performance` / `maintainability` / `test` / `style` / `documentation` / `other`) on each comment. Present results grouped by severity, discarding `low` severity items that are likely false positives or nitpicks.
+OCR output includes structured `severity` (`critical` / `high` / `medium` / `low`) and `category` (`bug` / `security` / `performance` / `maintainability` / `test` / `style` / `documentation` / `other`) on each comment. Treat every comment, including `low`, as a claim to be reconciled with evidence from the exact reviewed input. This is managed OCR evidence; the active reviewer contract remains authoritative for independent host review, coverage, classification, and verdict.
+
+Trace the claimed trigger through the relevant code to its effect. Use the
+smallest safe, permitted check for a functional claim when practical, and
+compare against the base for a claimed regression. Static source evidence
+can confirm a directly observable defect but does not prove that a predicted
+runtime failure was reproduced. Never execute untrusted PR code or bypass
+workflow safety restrictions to verify a claim.
+
+Distinguish confirmed claims (with static evidence or observed reproduction)
+from uncertain claims (with the checks performed, remaining uncertainty, and
+what would resolve it). Do not discard a claim solely for low severity,
+inability to reproduce it, lack of time, or an unrelated passing test. Omit
+contradicted claims from the findings only on specific contrary evidence.
+Keep the raw OCR output intact; include its path when saved. Keep original
+OCR severity, category, location, and suggestions distinguishable from host
+judgment. Report coverage and gaps even when no findings are confirmed.
 
 For combined Review and Analysis runs, report the two outcomes separately. In
 `ocr.review-with-analysis/v2` JSON:
@@ -177,8 +219,11 @@ For combined Review and Analysis runs, report the two outcomes separately. In
 - **Review:** report findings from `comments` and coverage from `review_status`
   and `manifest.coverage` when available. A zero exit code or empty `comments`
   does not by itself prove that every selected file was reviewed.
-- **Analysis:** summarize before/after behavior, affected workflows, and
-  decisions supported by `analysis`. Distinguish
+- **Analysis:** present the Markdown from `analysis` itself (not `analysis_raw`
+  or a paraphrase), preserving headings, table rows, lists, and caveats. Keep
+  it separate from host verification. If the full report cannot fit, state
+  which content was omitted and provide the complete saved artifact path.
+  Distinguish
   `analysis_meta.execution_status` from `analysis_meta.declared_completion`
   (the model's assessment). For example, `execution_status: completed` with
   `declared_completion: partial` means the investigation ran but left
@@ -186,8 +231,8 @@ For combined Review and Analysis runs, report the two outcomes separately. In
   retain the Review findings; do not infer that behavior is unchanged.
 
 If the combined schema or Analysis metadata is missing, report Analysis as
-unverified. If the caller requested text, use the Review summary and appended
-Analysis Report instead of expecting the JSON schema.
+unverified. If the caller requested text, use the Review summary and preserve
+the appended Analysis Report instead of expecting the JSON schema.
 
 ### Step 4: Fix
 
@@ -199,7 +244,7 @@ Before applying fixes, check whether the user requested automatic fixes:
 When fixing issues and suggestions:
 
 - Focus on critical, high, and medium severity items
-- Apply fixes directly only when safe, well-defined, and allowed by the active workflow
+- Apply fixes directly only for verified issues when safe, well-defined, and allowed by the active workflow; report uncertain claims without applying their suggestions
 - For complex fixes requiring manual intervention, clearly describe what needs to be done
 - Do not commit or publish changes unless the active workflow/user authorization permits it
 
@@ -216,34 +261,35 @@ Each comment in OCR's output can contain:
 - `existing_code`: optional original code snippet
 - `thinking`: optional model reasoning field when emitted by the selected output path/model
 
-Present results grouped by severity using this template:
+For the managed OCR report, group confirmed and uncertain findings separately;
+within each group preserve the original OCR ordering (and label severity).
+The following template is illustrative; the active host reviewer contract
+still governs the final review report:
 
 ```markdown
 ## Code Review Results
 
 **Files reviewed**: N
-**Issues found**: X critical, Y high, Z medium
+**Confirmed findings**: X critical, Y high, Z medium, W low
+**Uncertain claims**: N
+**Managed OCR coverage**: selected/completed/skipped/failed, with known gaps
 
-### Critical
+### Confirmed
 
-- **`path/to/file.java:42`** [bug] — Brief description
+- **`path/to/file.java:42`** [high / bug] — OCR claim
+  > Host evidence: static confirmation or reproduction (trigger, check, observed result)
   > Recommendation: How to fix
 
-### High
+### Uncertain
 
-- **`path/to/file.java:26`** [bug] — Brief description
-  > Recommendation: How to fix
-
-### Medium
-
-- **`path/to/file.ts:88`** [performance] — Brief description
-  > Recommendation: How to fix (if applicable)
+- **`path/to/file.ts:88`** [medium / performance] — OCR claim
+  > Verification: what was checked, what remains unknown, and how to settle it
 ```
 
-Only state "Review complete — no critical, high, or medium issues found in N
-files" when Review coverage supports that conclusion. Otherwise report the
-known coverage and gaps instead of implying a complete review. For combined
-runs, also report the Analysis outcome separately.
+Only state that no findings were confirmed when the evidence supports that
+conclusion. Report remaining uncertain claims and coverage gaps explicitly;
+do not equate no confirmed findings with a complete clean review. For
+combined runs, also report the Analysis outcome separately.
 
 ### Handling Mispositioned Comments
 
@@ -257,6 +303,14 @@ When `start_line` and `end_line` are both `0`, the comment failed to locate the 
    a line location.
 5. Apply a fix or suggestion only when the user has authorized edits under
    Step 4
+
+## OCR Storage
+
+Native CLI configuration and saved sessions use `~/.opencodereview` by
+default. For persistent or mounted storage, an absolute `OCR_HOME` path
+selects a different storage root; unset or empty uses the default. Keep the
+same root for configuration, review, session inspection, resume, and viewer
+operations. Do not change the user's configured storage root implicitly.
 
 ## Review Rules
 
@@ -317,7 +371,8 @@ Do not describe the review default as `MAX_TOKENS = 58888`; that value belongs t
 - **A supported LLM provider must be configured for `ocr review`** — OCR supports Anthropic, OpenAI Chat Completions, OpenAI Responses, and AWS Bedrock protocol families, in addition to supported custom providers. Use the provider commands below instead of assuming one protocol.
 - **Working directory matters** — `ocr review` operates on the Git repository at the current directory. Use `--repo /path/to/repo` to run elsewhere.
 - **Untracked files are reviewed in workspace mode** — bare `ocr review` includes staged, unstaged, and untracked changes.
-- **Workspace resume is unsupported** — `--resume` requires `--from/--to` or `--commit` and a compatible saved session.
+- **Resume requires the original input** — use the matching target mode and compatible saved session; workspace mode additionally requires unchanged base and selected uncommitted changes.
+- **Oversized diffs can be skipped** — a file whose diff exceeds roughly 80% of the effective `MAX_TOKENS` ceiling is skipped before model review. Check selection and coverage for `too_large` and other omissions; a successful process does not imply full coverage.
 - **Plan mode has two default triggers** — 50 changed lines in one file, or 100 combined changed lines across a group of at least two files.
 - **Do not pass `--audience human` to an agent consumer** — human mode emits progress UI; use `--audience agent` for agent integration.
 - **Comment language defaults to English when unset** — a non-empty configured language string is passed through as the requested response language. For example: `ocr config set language Russian`.
@@ -327,11 +382,12 @@ Do not describe the review default as `MAX_TOKENS = 58888`; that value belongs t
 
 After the review completes, verify:
 
-1. The command's actual exit status
+1. The command's actual exit status (for combined runs it reflects Review, not Analysis; assess Analysis separately)
 2. Whether comments were generated or OCR explicitly reported none
 3. Warnings/errors emitted on stderr
 4. When a total token budget was used, whether any selected items were skipped as `failed(budget)`
-5. When resuming, whether the requested session/range or commit was accepted and the resulting coverage is current
+5. When resuming, whether the requested session and original target (workspace, range, or commit) were accepted and the resulting coverage is current
+6. Whether oversized files or other omissions left coverage gaps; for PR targets, whether the reviewed SHAs still match the authoritative remote PR
 
 Do not infer a complete successful review merely from partial output.
 
@@ -345,15 +401,28 @@ Installing the CLI is subject to the active workflow's user-approval gate for ne
 npm install -g @alibaba-group/open-code-review
 ```
 
-### `unknown flag: --output`
+### `unknown flag` or unsupported capability
 
-The installed CLI predates `--output`. Do not continue with potentially truncated plain stdout. Ask the user whether to upgrade:
+For an option supplied by the user, check its spelling and subcommand first.
+For an option required by this skill that the installed CLI does not support,
+explain the incompatibility and offer an upgrade, subject to the active
+workflow's approval gate:
 
 ```bash
 npm i -g @alibaba-group/open-code-review@latest
 ```
 
-After an approved successful upgrade, rerun with `--output`.
+After an approved successful upgrade, rerun the original valid command once.
+If it still fails, report the error. Do not silently drop flags, change the
+review target, or fall back to potentially truncated stdout.
+
+The former `--tools` configuration override has been removed from native
+OCR; `--max-tools` is a distinct, supported budget control. Do not recommend
+upgrading to restore the removed flag. Explain that migration requires
+removing the obsolete override, with project guidance expressed through
+review rules or background context, and restart rather than resume sessions
+created with customized built-in tool definitions. Do not alter user
+scripts or arguments without authorization.
 
 ### `ocr review` fails with an LLM/provider error
 
