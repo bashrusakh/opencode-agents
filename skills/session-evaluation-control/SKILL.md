@@ -9,7 +9,7 @@ metadata:
 
 ## Activation boundary
 
-Load this skill only from `code-orchestrator` after the workflow owner has already established a **terminal successful outcome about to be reported**: the normalized goal is satisfied, or an active conditional resource workflow has returned its terminal success/readiness boundary. Do not load or invoke it for intermediate work, routine iterations, pauses, blocked/failed work, or an unsatisfied goal.
+Load this skill only from `code-orchestrator` after the workflow owner has already established a **terminal successful outcome about to be reported**: the normalized goal is satisfied, or an active conditional resource workflow has returned its terminal success/readiness boundary. Judge success by the requested deliverable, not whether the inspected object passed: a completed review-only assignment with a supported `changes required` verdict can satisfy the goal; that verdict is not terminal success when correction or readiness remains required. Do not load or invoke it for intermediate work, routine iterations, pauses, blocked/failed work, or an unsatisfied goal.
 
 This is a post-hoc diagnostic, not part of the task acceptance/readiness gate.
 
