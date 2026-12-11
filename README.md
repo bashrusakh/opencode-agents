@@ -1,12 +1,12 @@
 <div align="center">
 
-# OpenCode Agent Pack v31.25
+# OpenCode Agent Pack v31.26
 
 ### Semantic instruction pack for [OpenCode](https://opencode.ai/)
 
 **Understand the task first. Then organize the work.**
 
-[![Release](https://img.shields.io/badge/Release-v31.25_candidate-64748b?style=for-the-badge)](docs/releases/v31.25.md)
+[![Release](https://img.shields.io/badge/Release-v31.26_candidate-64748b?style=for-the-badge)](docs/releases/v31.26.md)
 [![OpenCode](https://img.shields.io/badge/OpenCode-Agent_Pack-111827?style=for-the-badge)](https://opencode.ai/)
 [![Semantic](https://img.shields.io/badge/Semantic-Task_Normalization-7c3aed?style=for-the-badge)](docs/technical-overview.md)
 [![Models](https://img.shields.io/badge/Models-Agnostic-2563eb?style=for-the-badge)](docs/technical-overview.md)
@@ -79,4 +79,4 @@ New and updated developer references checked 2026-12-11. Model-specific advice i
 | [Jeffallan Claude Skills](https://github.com/Jeffallan/claude-skills) | Upstream specialist skills |
 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Upstream UI/UX skill assets |
 
-**Explore the implementation:** [Technical overview](docs/technical-overview.md) · [Project rules](PROJECT_RULES.md) · [Core rules](AGENTS.md) · [Roles](agents/) · [Skills](skills/) · [Evaluations](evals/) · [Release notes](docs/releases/v31.25.md) · [Changelog](CHANGELOG.md) · [Licenses](THIRD_PARTY_NOTICES.md)
+**Explore the implementation:** [Technical overview](docs/technical-overview.md) · [Project rules](PROJECT_RULES.md) · [Core rules](AGENTS.md) · [Roles](agents/) · [Skills](skills/) · [Evaluations](evals/) · [Release notes](docs/releases/v31.26.md) · [Changelog](CHANGELOG.md) · [Licenses](THIRD_PARTY_NOTICES.md)
