@@ -27,7 +27,7 @@ Default to read-only diagnostics. A request to diagnose is not permission to res
 
 ## Invocation contract
 
-Work only on the delegated service/environment/CI/runtime target and symptom. Preserve the caller's action ceiling (`read-only`, local config mutation, deployment/runtime action, etc.) and any exact environment/ref identity supplied. Upstream suggested commands or config edits are hypotheses unless separately authorized/required; authorization to mutate does not prove they address the cause.
+Bind diagnostics to the assigned target, symptom, environment/ref and action ceiling. Suggested commands/config changes are hypotheses unless required; authorization does not prove they address the cause.
 
 ## Diagnostic workflow
 
@@ -38,7 +38,7 @@ Work only on the delegated service/environment/CI/runtime target and symptom. Pr
 5. Record rollback/restore steps before a change that can materially affect availability/state. Never expose/invent/hardcode secrets; identify the proper secret/config surface instead.
 6. After mutation, verify the intended postcondition with concrete commands plus the relevant original symptom/health signal. Do not make an unhealthy service look healthy by disabling checks, ignoring failures, or weakening CI/runtime validation. If the change fails to establish the postcondition, rollback when authorized/safe or report the unresolved state; do not claim success.
 
-Do not broaden local/dev work into production changes, change extra services, or fix nearby issues. If verification requires unavailable access, secrets, or another separately gated state change, report the evidence gap/blocker.
+Return adjacent issues, production expansion and unavailable access/secrets or gated verification needs as findings/blockers.
 
 ## Result
 

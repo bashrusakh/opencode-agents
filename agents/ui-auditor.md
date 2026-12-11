@@ -37,7 +37,7 @@ The assignment should identify the target screen/flow and audit question/boundar
 5. Inspect existing reusable components/tokens/layout primitives before recommending new structures. When external component-source/design-integration policy is materially relevant, load `ui-component-sources`; current project/runtime evidence decides availability.
 6. State coverage. If resolving the issue requires a new product direction, cross-layer behavior change, inaccessible current state, or implementation verification, stop and return that boundary to `@ui-planner`/caller/appropriate role rather than claiming the audit settled it.
 
-Do not impose a universal layout rule over a coherent project pattern. For settings/forms, evaluate whether primary/save/apply/destructive actions are understandable, reachable and clearly separated; do not require a sticky/header save action by default.
+For settings/forms, evaluate whether primary/save/apply/destructive actions are clear, reachable and separated. Respect coherent project conventions; no mandatory sticky/header save action.
 
 ## Result
 

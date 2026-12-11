@@ -46,7 +46,7 @@ Installers back up replaced files. For projects with their own `AGENTS.md`, inst
 
 ## 🤝 Contributing
 
-Propose changes based on **observed failures or demonstrated instruction problems**, not extra rules “just in case”. Preserve role boundaries, identify the governing contract, and add a regression scenario for reusable failures.
+Read the mandatory [project rules](PROJECT_RULES.md) **before changing the pack**. They govern evidence-based maintenance, single ownership of meaning, plain-language instruction writing, upstream documentation checks, and before/after preservation. Follow [CONTRIBUTING.md](CONTRIBUTING.md) for the PR and release workflow.
 
 ```bash
 python3 evals/run-release-gates.py
@@ -60,11 +60,14 @@ The pack draws on published research, documentation, and open-source projects. T
 
 ### Design guidance
 
+New and updated developer references checked 2026-12-11. Model-specific advice informs maintenance only when applicable; it does not override the pack's model-neutral contracts.
+
 | Source | What informed the pack |
 |---|---|
-| **OpenAI** | [Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering), [skills & prompts](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra), [goal-driven Codex](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex), [agent improvement](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop): explicit goals, scoped instructions and evaluation against real traces |
-| **Anthropic** | [Agent evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) and [long-running harnesses](https://www.anthropic.com/engineering/harness-design-long-running-apps): outcome-oriented evaluation and reliable multi-step work |
-| **DeepSeek** | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), [code review](https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/skills/dsh-code-review/SKILL.md) and [skill design](https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/notes/archived/feature/2026-07-05-skill-system.md): evidence-based review and conditional instruction loading |
+| **OpenAI** | [GPT-6.2 guidance](https://developers.openai.com/api/docs/guides/latest-model), [Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering), [skills & prompts](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra), [goal-driven Codex](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex), [agent improvement](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop): explicit goals, scoped instructions and evaluation against real traces |
+| **Anthropic** | [Claude Fable 5.2 prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2), [Agent evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) and [long-running harnesses](https://www.anthropic.com/engineering/harness-design-long-running-apps): outcome-oriented evaluation and reliable multi-step work |
+| **DeepSeek** | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), [code review](https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/skills/dsh-code-review/SKILL.md), [prose standard](https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/skills/dsh-prose-standard/SKILL.md) and [documentation standard](https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/skills/dsh-doc-writing/SKILL.md): evidence-based review, conditional loading and concise contract-preserving prose |
+| **OpenCode** | [Agents](https://opencode.ai/docs/agents), [Instructions](https://opencode.ai/docs/instructions), [Skills](https://opencode.ai/docs/skills), [Tools](https://opencode.ai/docs/tools), [Releases](https://github.com/anomalyco/opencode/releases): runtime permissions, loading and background subagent semantics |
 | **Z.ai / GLM** | [Engineering & evaluation](https://z.ai/blog/glm-5.3): long-horizon agent tasks and executable checks |
 
 ### Upstream projects and integrations
@@ -72,8 +75,8 @@ The pack draws on published research, documentation, and open-source projects. T
 | Project | Relation to this pack |
 |---|---|
 | [GrayMatter](https://github.com/angelnicolasc/graymatter) | Optional persistent-memory integration |
-| [Alibaba Open Code Review](https://github.com/alibaba/open-code-review) | Upstream review skills; optional second-model review |
+| [Alibaba Open Code Review](https://github.com/alibaba/open-code-review) | Mandatory applicable delegate preflight (native fallback when unavailable); separately activated managed review |
 | [Jeffallan Claude Skills](https://github.com/Jeffallan/claude-skills) | Upstream specialist skills |
 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Upstream UI/UX skill assets |
 
-**Explore the implementation:** [Technical overview](docs/technical-overview.md) · [Core rules](AGENTS.md) · [Roles](agents/) · [Skills](skills/) · [Evaluations](evals/) · [Release notes](docs/releases/v31.25.md) · [Changelog](CHANGELOG.md) · [Licenses](THIRD_PARTY_NOTICES.md)
+**Explore the implementation:** [Technical overview](docs/technical-overview.md) · [Project rules](PROJECT_RULES.md) · [Core rules](AGENTS.md) · [Roles](agents/) · [Skills](skills/) · [Evaluations](evals/) · [Release notes](docs/releases/v31.25.md) · [Changelog](CHANGELOG.md) · [Licenses](THIRD_PARTY_NOTICES.md)

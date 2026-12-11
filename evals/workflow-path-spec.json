@@ -19,10 +19,7 @@
           "path": "agents/code-orchestrator.md",
           "groups": [
             [
-              "fresh target ref/SHA before diagnosis or mutation"
-            ],
-            [
-              "fix is requested.*@debugger"
+              "use `@debugger` when a root-cause fix is requested"
             ],
             [
               "diagnosis.*do not create repository changes"
@@ -41,9 +38,27 @@
             ]
           ],
           "anchor": [
-            "### Bugfix"
+            "## Routing and delegation"
           ],
-          "window_lines": 9
+          "window_lines": 22
+        },
+        {
+          "path": "agents/code-orchestrator.md",
+          "anchor": [
+            "## Resource workflow and publication"
+          ],
+          "window_lines": 7,
+          "groups": [
+            [
+              "load `git-provenance` before dependent inspection or delegation"
+            ],
+            [
+              "establish the authoritative target/ref/SHA"
+            ],
+            [
+              "Before the first repository edit.*Mutation baseline checkpoint"
+            ]
+          ]
         },
         {
           "path": "agents/debugger.md",
@@ -78,7 +93,7 @@
               "target/mutation identity"
             ],
             [
-              "suspected root cause/remediation non-binding|suspected root cause.*non-binding"
+              "suspected root cause/remediation remains non-binding unless independently established as a constraint"
             ]
           ],
           "consumer_groups": [
@@ -512,13 +527,27 @@
           "path": "agents/code-orchestrator.md",
           "groups": [
             [
-              "Use `@tester` when independent verification"
+              "For verification planning.*load `verification-strategy`"
             ],
             [
-              "complete affected boundary"
+              "consume its verification layers, independent `@tester` discriminator and batching rules"
+            ]
+          ]
+        },
+        {
+          "path": "skills/verification-strategy/SKILL.md",
+          "groups": [
+            [
+              "Independent verification checkpoint"
             ],
             [
-              "one batched result"
+              "complete affected verification boundary"
+            ],
+            [
+              "Related packages may share one independent checkpoint"
+            ],
+            [
+              "do not fragment one known boundary into ceremonial repeated invocations"
             ]
           ]
         },
@@ -542,11 +571,14 @@
       ],
       "handoffs": [
         {
-          "producer": "agents/code-orchestrator.md",
+          "producer": "skills/verification-strategy/SKILL.md",
           "consumer": "agents/tester.md",
           "producer_groups": [
             [
-              "complete affected boundary"
+              "complete affected verification boundary"
+            ],
+            [
+              "changed/preserved/invariant and target-state context"
             ]
           ],
           "consumer_groups": [
@@ -689,7 +721,7 @@
               "A later clean task-level audit does not erase earlier confirmed failures"
             ],
             [
-              "does not create a new acceptance/readiness gate"
+              "not part of the task acceptance/readiness gate"
             ]
           ]
         },
@@ -775,7 +807,7 @@
           "path": "agents/code-orchestrator.md",
           "groups": [
             [
-              "For `@librarian`"
+              "`@librarian`: bounded external research proposition"
             ],
             [
               "bounded external research proposition"
@@ -829,16 +861,16 @@
               "When this role is primary, load `workflow-control` and `delegation-control`"
             ],
             [
-              "If another role owns a bounded specialist stage"
+              "route other specialist work under those contracts"
             ],
             [
-              "If another top-level-only workflow owns the request"
+              "A top-level-only owner requires a top-level reroute, not delegation"
             ],
             [
               "load `change-contract` before the first mutation"
             ],
             [
-              "As primary, invoke `@tester` / `@reviewer` only when the loaded `delegation-control` cadence calls"
+              "As primary, load `verification-strategy` when applicable.*use it for `@tester` activation; use `delegation-control` for independent review"
             ]
           ]
         }
@@ -888,7 +920,7 @@
               "Bind material claims to the relevant product/library/API and version/range"
             ],
             [
-              "The result establishes only the bounded external proposition"
+              "The result establishes the bounded external proposition only"
             ]
           ]
         }
@@ -986,7 +1018,7 @@
           "window_lines": 7,
           "groups": [
             [
-              "Session continuity follows assignment continuity, not agent identity"
+              "Continue an existing child session only to complete, refine or correct"
             ],
             [
               "same bounded assignment and acceptance objective"
@@ -995,10 +1027,10 @@
               "fresh child session for a new independently scoped specialist objective"
             ],
             [
-              "even when the role, parent workflow, PR, branch, or affected files are unchanged"
+              "even with the same role, workflow, PR, branch or files"
             ],
             [
-              "concise reconstructable handoff instead of resuming unrelated conversation history"
+              "concise reconstructable handoff, not unrelated history"
             ]
           ]
         }
@@ -1064,7 +1096,7 @@
           "path": "agents/code-orchestrator.md",
           "groups": [
             [
-              "closure/completeness conclusion as a proposition-scoped claim, not workflow state"
+              "closure conclusion as a proposition-scoped claim, not workflow state"
             ],
             [
               "closure surface claimed"
@@ -1076,13 +1108,13 @@
               "Producer completion and parent acceptance are separate"
             ],
             [
-              "preserve the broader claim as unresolved"
+              "Keep the broader claim unresolved while a material class, coverage gap, residual risk or ownership/model question remains"
             ],
             [
               "Representative examples, local green checks"
             ],
             [
-              "cannot establish broader domain/owner/invariant closure unless that evidence discriminates the broader proposition"
+              "cannot establish broader domain/owner/invariant closure without evidence discriminating that broader proposition"
             ]
           ]
         },
@@ -1157,7 +1189,7 @@
               "apparently equivalent workflow evidence"
             ],
             [
-              "overall compliance verdict may be positive only when every material area necessary to that verdict has both established governing instructions and sufficient primary evidence"
+              "A positive overall compliance claim requires established governing instructions and sufficient primary evidence for every material area needed by it"
             ],
             [
               "A positive overall compliance claim requires established governing instructions and sufficient primary evidence"
@@ -1248,7 +1280,7 @@
               "before the first edit-capable handoff"
             ],
             [
-              "hypothetical end-to-end behavior before implementation"
+              "before the first edit-capable handoff.*assess hypothetical end-to-end behavior"
             ],
             [
               "whether the causal repair already removes its premise"

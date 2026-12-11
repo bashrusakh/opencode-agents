@@ -321,7 +321,7 @@
     {
       "path": "skills/open-code-review/SKILL.md",
       "class": "vendor-advisory",
-      "directory_sha256": "49ade7a9f135d32dbcdc3d3baaccef93dff5b8c396ffcb1c4af1fa4eb468af0c",
+      "directory_sha256": "0c8e9aa6c07f54f9ca5b890404e54a1a70178d66bc74e4771b3989c64587a5f9",
       "owned_capabilities": [],
       "consumed_capabilities": [],
       "typed_domains": [],

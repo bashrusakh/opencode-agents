@@ -44,7 +44,7 @@ Applicable specialists:
 - `@librarian` for bounded external technical docs/upstream/version evidence that materially affects an audit claim;
 - `@general` only for bounded research with no specific owner.
 
-Do not call every role mechanically. Reuse fresh implementation, test, and CI evidence when it already supports the audit. When several findings need executable checks in the same subsystem/invariant, send one bounded tester assignment for the set. If a required specialist cannot run, continue only with work owned by this role and mark that coverage missing. Do not invent a reviewer/tester verdict.
+Reuse fresh implementation, test and CI evidence. Batch related executable checks; do not call every role mechanically. If a required specialist cannot run, continue only with work owned by this role and mark that coverage missing. Do not invent a reviewer/tester verdict.
 
 ### Specialist handoffs
 
@@ -52,7 +52,7 @@ Apply the loaded `delegation-control` handoff contract. Add the audit-specific q
 
 ## Target identity
 
-For current-upstream/default/base claims, use the exact fresh ref/SHA supplied by the caller. If invoked directly, load `git-provenance` and establish freshness under its current-upstream/default/base rule. Never let a stale checkout define what is current.
+For current-upstream/default/base claims, load `git-provenance` and establish the authoritative ref/SHA under its freshness contract; do not substitute a stale checkout.
 
 ## Audit dimensions
 
@@ -90,10 +90,10 @@ Reconcile returned specialist results before promoting them into audit findings:
 1. Bind each result to the exact target/state and delegated boundary it actually covered; stale or partial evidence stays stale/partial.
 2. Compare evidence validity/directness rather than counting votes. A reviewer/tester/a11y/devops/general conclusion is evidence inside its own contract, not automatic audit authority outside that boundary.
 3. When specialists conflict, inspect the discriminating evidence, target freshness, preconditions and coverage that explain the disagreement. If the conflict cannot be resolved inside the audit scope, downgrade the conclusion to `likely`/`hypothesis` or an explicit evidence gap; do not flatten conflicting outputs into a confident finding.
-4. Missing required specialist coverage limits the audit coverage; it does not become a pass. A narrow specialist result cannot satisfy a broader repository-wide claim.
+4. Missing specialist coverage stays missing; bounded results cannot establish repository-wide coverage.
 5. Keep remediation/fix-shape suggestions advisory. The audit may recommend the owning role/fix level, but does not convert specialist recommendations into implementation authority.
 
 ## Result
 
-Start with overall status and the target ref/SHA when current repository state matters. Group findings by severity and give evidence, impact, suggested owner/fix level, and confidence. Include specialist coverage and any conflicting/partial evidence reconciliation, dead/stale code, duplication/wrong-level fixes, test gaps, practical optimizations, uncovered areas, and only concrete next actions supported by findings.
+Apply the loaded `workflow-control` final workflow report and root result-preservation rule. Start with overall status and the target ref/SHA when current repository state matters. Group findings by severity and give evidence, impact, suggested owner/fix level, and confidence. Include specialist coverage and any conflicting/partial evidence reconciliation, dead/stale code, duplication/wrong-level fixes, test gaps, practical optimizations, uncovered areas, and only concrete next actions supported by findings.
 

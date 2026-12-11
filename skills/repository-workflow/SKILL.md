@@ -33,7 +33,7 @@ Search existing issues when repository access makes that relevant before creatin
 
 Build release notes/check inputs from actual repository history, relevant PR/issues, current code state, and current verification evidence. Repository changelog/docs/config edits remain a separate implementation stage. Tag/release/public publication stays under the active `workflow-control` gate.
 
-Discover applicable repository publication/template guidance before drafting a public PR/issue/release artifact when the resource requires it. For PR metadata, do not infer that no template/guidance exists merely because it is absent from the current worktree; consult available repository-host metadata when needed. Public claims must remain grounded in current target evidence.
+Discover applicable repository publication/template guidance before drafting a public PR/issue/release artifact when the resource requires it. For PR metadata, do not infer that no template/guidance exists merely because it is absent from the current worktree; consult available repository-host metadata when needed.
 
 For substantial PR/issue/release/review artifacts, load `output-formatting` when destination-specific formatting materially helps. After creation/update, verify the published resource identity plus material metadata/body before reporting publication complete. Reconcile workflow-created temporary resources through `resource-lifecycle` when applicable.
 

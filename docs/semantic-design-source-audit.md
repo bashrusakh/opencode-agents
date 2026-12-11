@@ -202,3 +202,19 @@ Those details either belong to a specific runtime/model or are examples of a bro
 The strongest unifying rule is:
 
 > Start from an authoritative outcome and observable evidence; put the smallest actionable rule in the layer that owns it; delegate and verify only where they add measured value; use real traces and outcome evals to decide whether the harness needs another rule or less scaffolding.
+
+## Supplemental source comparison — 2026-12-11
+
+The 19/19 result above belongs to the original source-preservation audit, not a new behavioral replay. This comparison uses the Fable 5.2 guide, GPT-6.2 guide, current DeepSeek prose/documentation skills and current OpenCode tool documentation listed in the manual.
+
+| Observation | Existing coverage or remaining question |
+| --- | --- |
+| Self-contained user-facing conclusions | The candidate report-fidelity rules preserve distinct specialist findings, dispositions, gaps and verification limits. |
+| Autonomy and scope | Existing authority and permission rules distinguish implementation discretion from user-owned choices. Do not copy broad maintainer-ownership prompts that widen authorized work. |
+| Routine recovery | Implemented in root universal interpretation principles: safe, bounded recovery of ordinary tool failures, with state reconciliation before retrying uncertain mutations and no bypass of gates. |
+| Long work visibility | Implemented in root communication: a meaningful progress/obstacle update inside a prolonged stage, without timed or per-tool narration. |
+| Background children | Implemented in `delegation-control`: distinguish dispatch, running/nonterminal reports, and terminal outcomes; wait only for dependent stages, preserve unavailable results, and do not duplicate still-running children. |
+| Prompt maintenance | DeepSeek's current prose guidance reinforces preserving actionable propositions, conditions and exceptions before shortening. Use the current prose/documentation guidance as editing methodology; preserve triggers, qualifiers, obligations, and exceptions rather than optimizing word count alone. |
+| Context continuity | Provider-specific prefix/cache behavior belongs to the runtime; use fresh evaluation sessions after standing-prompt changes. |
+
+The three accepted runtime changes above are implemented. Existing test-volume, comment-density, provider/effort, delegation and review parameters remain unchanged. No behavioral eval or new eval scenario is requested for this change; no replay success is claimed. Preserve current mandatory review, authority, permission and evidence gates. Existing memory authority and curation rules remain unchanged.

@@ -4,7 +4,7 @@
 
 This manual explains how to turn developer guidance, real agent traces, and project requirements into durable model-agnostic agent semantics without accumulating brittle prompt rituals.
 
-It is a **design manual**, not runtime policy. `AGENTS.md` remains the canonical runtime policy for this pack.
+It is a **design manual**, not runtime policy. [PROJECT_RULES.md](../PROJECT_RULES.md) defines mandatory maintenance rules to apply before changes; `AGENTS.md` remains the canonical runtime policy. This manual explains the rationale and validation methods.
 
 The goal is not to copy vendor prompts. The goal is to preserve the reusable behavior behind them:
 
@@ -763,7 +763,8 @@ Update the user only when there is:
 - a blocker;
 - a meaningful change of direction;
 - a decision where steering would materially help;
-- for a workflow owner, a meaningful stage result that establishes new workflow state and determines the next materially different stage/owner.
+- for a workflow owner, a meaningful stage result that establishes new workflow state and determines the next materially different stage/owner;
+- meaningful progress or a material obstacle during prolonged work, even before a stage transition.
 
 State what is now established or unresolved and the next meaningful action/stage. Communicate **workflow state, not the tool stream**: batch nearby commands, specialist calls, and mechanical substeps instead of narrating them one by one. A short single-stage task may need no intermediate update; a longer multi-stage workflow should not become only Startup, opaque tool activity, and Final. In delegated work, progress belongs in the **child session's assistant-text stream**: initial orientation before extended tools, then evidence/coverage/blocker changes while work remains, even if no final finding is yet confirmed. The host may not forward those child messages into the parent in real time; do not infer child silence solely from an opaque parent task tool or add caller-level duplicate status narration to compensate.
 
@@ -773,7 +774,7 @@ Before asking the user to resolve a material choice, first resolve factual or te
 
 ### Final response
 
-Lead with the outcome. Include only material evidence, verification, blockers, risks, and publication/cleanup state that actually applies.
+Lead with the outcome. Include actual evidence, verification, blockers, risks, and publication/cleanup state that applies. A recipient may not see tool output or child sessions: preserve distinct substantive specialist findings, failures, deviations, unresolved decisions, recommendations relevant to the deliverable, and consequential limits with actual disposition. Blocking status governs progression, not reporting eligibility; a later clean verdict does not erase earlier live or adjudicated findings. Deduplicate common causes and omit routine positive checks rather than losing meaning or copying raw reports. The pre-terminal session diagnostic can inspect only already-emitted reports; assess the final report retrospectively when present.
 
 ### Delegated reports
 
@@ -1043,6 +1044,7 @@ This manual synthesizes the reference set already tracked by the OpenCode Agent 
 - Iterative repair loops: https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex
 - Orchestration and handoffs: https://developers.openai.com/api/docs/guides/agents/orchestration
 - Using GPT-6 / agentic eagerness and clarification: https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra
+- GPT-6.2 current model guidance: https://developers.openai.com/api/docs/guides/latest-model
 
 ### Anthropic
 
@@ -1050,13 +1052,16 @@ This manual synthesizes the reference set already tracked by the OpenCode Agent 
 - Prompting Claude Opus 5: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5
 - Prompting Claude Opus 5.5: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
 - Prompting Claude Sonnet 5.5: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
+- Prompting Claude Fable 5.2: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
 - Demystifying evals for AI agents: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
 - Harness design for long-running application development: https://www.anthropic.com/engineering/harness-design-long-running-apps
 
 ### DeepSeek Harness
 
 - Code-review skill: https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/skills/dsh-code-review/SKILL.md
-- Documentation/prose skill: https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/skills/dsh-doc/SKILL.md
+- Documentation/prose skill (versioned historical copy of the audited skill; exact audit revision not established): https://github.com/deepseek-ai/deepseek-harness/blob/aea077ac75469aa82e961f7956c9851e9efab5d3/.agents/skills/dsh-doc/SKILL.md
+- Current prose standard: https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/skills/dsh-prose-standard/SKILL.md
+- Current documentation-writing skill: https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/skills/dsh-doc-writing/SKILL.md
 - Skill-system design note: https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/notes/archived/feature/2026-07-05-skill-system.md
 
 ### Z.ai / GLM
@@ -1067,6 +1072,8 @@ This manual synthesizes the reference set already tracked by the OpenCode Agent 
 ### Runtime references kept separate from methodology
 
 - OpenCode agents/modes/permissions: https://opencode.ai/v2/docs/agents
+- OpenCode tool behavior and child-session results: https://opencode.ai/docs/tools
+- OpenCode runtime release history: https://github.com/anomalyco/opencode/releases
 - OpenChamber control actions: https://github.com/openchamber/openchamber/blob/main/packages/web/server/lib/openchamber-control/actions.js
 - OpenChamber control runtime documentation: https://github.com/openchamber/openchamber/blob/main/packages/web/server/lib/openchamber-control/DOCUMENTATION.md
 

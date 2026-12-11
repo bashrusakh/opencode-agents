@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 STALE_PATTERNS={
+    r'\bsections?\s+7\.2\s+and\s+7\.3\b':'fix/regression contract moved to named change-contract sections',
     r'root\s+`###\s+(?:Startup|Update)`':'Startup/Update moved to workflow-control',
     r'root\s+map\b':'routing map moved to delegation-control',
     r'root\s+fallback\s+contract':'fallback contract moved to delegation-control',
