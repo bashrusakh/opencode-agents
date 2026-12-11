@@ -1,5 +1,15 @@
 # Changelog
 
+## v31.26 candidate
+
+- Consolidates the root semantic policy and all 19 agent contracts around shared authority/evidence, workflow ownership, delegation/verification, PR lifecycle and session-evaluation rules; explicit contract changes cover specialist-result retention, terminal child-result consumption, safe recovery and progress reporting.
+- Simplifies the seven changed pack-owned skills, including terminal child-result handling, verification-trigger selection, the stable Candidate boundary and non-gating session diagnostics.
+- Adds maintenance-only `PROJECT_RULES.md` and refreshes CONTRIBUTING, README, the semantic design manual and source audit; vendor guidance remains advisory.
+- Synchronizes the managed Alibaba Open Code Review skill content and its hash-anchored vendor-directory provenance digest. Reviewer activation ownership and mandatory delegate preflight are unchanged.
+- Aligns existing validation anchors and tooling with the consolidated wording. No new runtime agent, skill, stage, gate, eval scenario or parameter is introduced. Candidate gates are structural/static evidence; no behavioral replay is claimed.
+
+See `docs/releases/v31.26.md`.
+
 ## v31.25 candidate
 
 - Refreshes the bundled Alibaba Open Code Review skills against upstream: native commit/range reviews run behavior/impact Analysis by default with separate Review/Analysis reporting, coverage-aware completion claims, and file-level handling of mispositioned comments.
