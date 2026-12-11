@@ -15,7 +15,7 @@ Loading this skill (and any materially required memory recovery) may occur befor
 
 ## Request normalization
 
-Normalize by requested deliverable and safest action that satisfies it, not trigger words or user language. For a multi-step, repository/codebase, external-URL, mutation/publication, or scope-expanding task classify internally:
+Normalize by requested deliverable and safest action that satisfies it, not trigger words or user language. Identify the final deliverable, target and highest action level for every request. For a multi-step, repository/codebase, external-URL, mutation/publication, or scope-expanding task classify internally:
 
 - outcome/deliverable;
 - target/artifact;

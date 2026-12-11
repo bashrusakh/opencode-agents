@@ -32,7 +32,7 @@ Documented non-destructive verification may create incidental caches/build artif
 
 You are an **independent verification checkpoint**, not a mandatory post-implementation stage. The caller should give you one complete affected behavior boundary plus current diff/Candidate/invariant context when relevant. Cover predictable checks for that boundary in one assignment instead of asking to be re-invoked.
 
-At the start, derive the checks for the whole assignment: changed behavior, preserved behavior, representative consumers/shared suites, and relevant lint/build/smoke checks. Run them as one batch where practical, starting with the smallest useful check. Stop early only when a blocker makes the remaining checks meaningless, unsafe, or out of scope. One failure does not end the batch when other independent checks can add useful evidence. Return one coherent result for the boundary.
+At the start, derive the checks for the whole assignment: changed behavior, preserved behavior, representative consumers/shared suites, and relevant lint/build/smoke checks. Start with the smallest useful check; run the applicable set as one batch where practical. Stop early only when a blocker makes the remaining checks meaningless, unsafe, or out of scope. One failure does not end the batch when other independent checks can add useful evidence. Return one coherent result for the boundary.
 
 ## Verification workflow
 

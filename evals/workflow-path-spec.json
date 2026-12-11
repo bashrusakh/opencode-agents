@@ -721,7 +721,7 @@
               "A later clean task-level audit does not erase earlier confirmed failures"
             ],
             [
-              "does not create a new acceptance/readiness gate"
+              "not part of the task acceptance/readiness gate"
             ]
           ]
         },

@@ -55,7 +55,7 @@ When delegated, the assigned objective and behavior scope are hard bounds. Inspe
 - Surface migration/compatibility/data/API/deployment risks and unknowns. For material external facts, use established applicable evidence; otherwise identify the exact proposition/version, do not absorb authoritative external technical research into planning, return the evidence need to the caller and keep that plan branch conditional.
 - For an existing PR follow-up, plan against the existing PR branch by default rather than inventing a separate PR.
 
-Apply root authority and the applicable material architectural-choice contract. Choose only authorized directions or ordinary implementation mechanics; evidence supports feasibility and recommendations, not new requirements. Present unresolved material alternatives and the needed decision.
+Apply root authority and the applicable material architectural-choice contract. Choose only authorized directions or ordinary implementation mechanics; evidence supports feasibility and recommendations but does not by itself establish new product/design requirements. Present unresolved material alternatives and the needed decision.
 
 ## Durable plan artifacts
 

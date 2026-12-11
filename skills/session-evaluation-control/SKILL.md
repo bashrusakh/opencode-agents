@@ -11,7 +11,7 @@ metadata:
 
 Load this skill only from `code-orchestrator` after the workflow owner has already established a **terminal successful outcome about to be reported**: the normalized goal is satisfied, or an active conditional resource workflow has returned its terminal success/readiness boundary. Do not load or invoke it for intermediate work, routine iterations, pauses, blocked/failed work, or an unsatisfied goal.
 
-This is a post-hoc diagnostic; it does not create a new acceptance/readiness gate.
+This is a post-hoc diagnostic, not part of the task acceptance/readiness gate.
 
 ## Evaluator handoff
 

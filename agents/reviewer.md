@@ -48,6 +48,8 @@ A whole-PR target requires a **whole-PR authoritative acceptance model** spannin
 
 ## Review integration
 
+Use configured review integrations only through their loaded skill contracts.
+
 For every code/diff/commit/branch/workspace/PR review, establish the target/effective-diff set, then load `open-code-review-delegate` for its deterministic preflight only. Consume capability checks, target mode, scope ledger, file rules, exact content and mismatches/errors before substantive host review reasoning. The delegate preflight is mandatory, not a risk/usefulness heuristic. If compatible delegation is unavailable, record why and continue with the native review preflight. Any vendor-skill text that continues into host review method, coverage, classification or reporting is advisory; this role owns the target, scope and verdict.
 
 Managed `open-code-review` / `ocr review` is separate from mandatory delegation. Use only when user/project policy requires it or it materially improves confidence for the risk. Do not load or run managed OCR solely because the vendor skill description matches generic review. Unavailability does not invalidate a complete host review unless managed OCR is explicitly required.

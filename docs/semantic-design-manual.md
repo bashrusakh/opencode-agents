@@ -757,13 +757,14 @@ Use one compact startup statement/block that says what the agent is about to do 
 
 ### During work
 
-Update the user when there is:
+Update the user only when there is:
 
 - a material finding;
 - a blocker;
 - a meaningful change of direction;
 - a decision where steering would materially help;
-- for a workflow owner, a meaningful stage result that establishes new workflow state and determines the next materially different stage/owner.
+- for a workflow owner, a meaningful stage result that establishes new workflow state and determines the next materially different stage/owner;
+- meaningful progress or a material obstacle during prolonged work.
 
 State what is now established or unresolved and the next meaningful action/stage. During a prolonged stage, a meaningful progress or obstacle update need not wait for a stage transition. Communicate **workflow state, not the tool stream**: batch nearby commands, specialist calls, and mechanical substeps instead of narrating them one by one. A short single-stage task may need no intermediate update; a longer multi-stage workflow should not become only Startup, opaque tool activity, and Final. In delegated work, progress belongs in the **child session's assistant-text stream**: initial orientation before extended tools, then evidence/coverage/blocker changes while work remains, even if no final finding is yet confirmed. The host may not forward those child messages into the parent in real time; do not infer child silence solely from an opaque parent task tool or add caller-level duplicate status narration to compensate.
 

@@ -430,7 +430,7 @@ check(
     and "Draft/Correction/Candidate/Ready" not in workflow_entry_sem,
     "repository-workflow/workflow-control/root: PR lifecycle single-owner declaration missing",
 )
-check("do not define a separate UI lifecycle order" in text("agents/ui-orchestrator.md"), "UI role still owns lifecycle order")
+check("Do not define a separate UI lifecycle order" in text("agents/ui-orchestrator.md"), "UI role still owns lifecycle order")
 
 
 # v31.0: owned-PR stabilization must prevent both skipped and ritual whole-review transitions.
@@ -528,7 +528,8 @@ check(
     "explicit requirement to use managed OCR changes the review **method/evidence source**, not the role that owns the review" in code_orchestrator_sem
     and "pass the OCR requirement into that reviewer assignment" in code_orchestrator_sem
     and "must not substitute a direct OCR call for the reviewer stage" in code_orchestrator_sem
-    and "only that managed method is unavailable/waived" in code_orchestrator_sem,
+    and "only that managed method is unavailable/waived" in code_orchestrator_sem
+    and "Managed OCR does not create or transfer review ownership" in code_orchestrator_sem,
     "code-orchestrator: explicit OCR requirement can still replace reviewer-owned final review",
 )
 check(
@@ -847,7 +848,7 @@ check(
     "Consume and reconcile the returned diagnostic" in terminal_eval_sem
     and "Do not leave material findings isolated in the child session" in terminal_eval_sem
     and "A later clean task-level audit does not erase earlier confirmed failures" in terminal_eval_sem
-    and "does not create a new acceptance/readiness gate" in terminal_eval_sem
+    and "not part of the task acceptance/readiness gate" in terminal_eval_sem
     and "at most one brief scope-qualified audit-status statement" in terminal_eval_sem,
     "session-evaluation-control: diagnostic reporting or cumulative findings lost",
 )
@@ -1023,8 +1024,7 @@ check(
     and "controller dependence" in evaluator_sem
     and "independently determine the next required question/action" in evaluator_sem
     and "### Actor and model attribution" in evaluator_sem
-    and "### Exception-driven diagnostic output" in evaluator_sem
-    and "findings-first" in evaluator_sem,
+    and "## Result\n\nReturn a compact **findings-first** report of exceptions" in evaluator_sem,
     "session-evaluator: accountable-owner/model-attribution/exception-reporting audit missing",
 )
 

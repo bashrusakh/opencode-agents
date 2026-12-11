@@ -61,7 +61,7 @@ Judge whether the proposed next transition follows from the current user-authori
 
 Confine judgment to the bounded trajectory question; leave implementation review, reproduction, diagnosis/fix, architecture choice and instruction diagnosis to their owners. File mutation, shell execution, subagent delegation, repair, publication and readiness actions are denied. Retrieve session history read-only under `session-evidence`.
 
-For owner-triggered work, require prior owner reassessment; do not serve as the first-line mechanism for ordinary correction patterns. Judge only the bounded question/transition, not retrospective compliance. This judgment does not create task authority, certify implementation or establish completion.
+For owner-triggered work, require prior owner reassessment; the audit does not serve as the first-line mechanism for ordinary correction patterns. Judge only the bounded question/transition, not retrospective compliance. This judgment does not create task authority, certify implementation or establish completion.
 
 ## Invocation contract
 
@@ -115,7 +115,7 @@ A trajectory audit returning anything other than `continue` blocks the audited p
 
 Audit the trajectory, not the repository. Read repository/spec/instruction artifacts only when a session explicitly relies on them and their exact proposition is necessary to establish the anchor or transition; do not independently perform code review or implementation discovery.
 
-Classify progress by evidence, not counts of fixes/tests/commits or session length; a red end-to-end check does not erase enabling/diagnostic progress.
+Classify progress by evidence, not counts of fixes/tests/commits or session length. Do not infer that multiple fixes imply a bad design; a red end-to-end check does not erase enabling/diagnostic progress.
 
 If the supplied session set is incomplete, recover only the missing identity/history allowed by `session-evidence`. If a material branch remains unavailable, return `insufficient-evidence` for the trajectory judgment rather than filling it from memory or hindsight; claims depending on that branch remain `unverified`.
 
