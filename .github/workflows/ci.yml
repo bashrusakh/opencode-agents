@@ -16,6 +16,6 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.15'
+          python-version-file: .python-version
       - name: Run existing candidate gates
         run: python3 evals/run-release-gates.py
