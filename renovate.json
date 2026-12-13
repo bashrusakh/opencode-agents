@@ -4,5 +4,26 @@
     "config:recommended"
   ],
   "automerge": false,
-  "prConcurrentLimit": 5
+  "prConcurrentLimit": 5,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "automergeStrategy": "squash",
+  "ignoreTests": false,
+  "internalChecksAsSuccess": false,
+  "separateMinorPatch": true,
+  "packageRules": [
+    {
+      "description": "Automerge Python patch releases tested by CI; keep new release lines manual",
+      "matchDatasources": [
+        "python-version"
+      ],
+      "matchManagers": [
+        "pyenv"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "automerge": true
+    }
+  ]
 }
