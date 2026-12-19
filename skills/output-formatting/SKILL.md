@@ -1,11 +1,11 @@
 ---
 name: output-formatting
-description: Use for substantial PR/issue/release/review/public Markdown where destination-specific formatting materially matters. Root AGENTS.md remains authoritative.
+description: Formatting guidance for PRs, issues, releases, public reviews, and substantive user-facing reports. Root AGENTS.md defines activation; permissions and publication gates remain unchanged.
 ---
 
 # Output formatting
 
-Conditional destination-specific formatting policy for substantial public/user-facing artifacts. Root communication, authority, and gate rules remain authoritative.
+Destination-formatting procedure for public artifacts and substantive user-facing reports. Root `AGENTS.md` owns activation; this skill does not change role authority, permissions, or publication gates.
 
 Choose the richest portable Markdown subset the destination reliably supports:
 

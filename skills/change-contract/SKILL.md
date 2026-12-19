@@ -1,8 +1,6 @@
 ---
 name: change-contract
-description: Shared engineering contract for implementation and implementation judgment: behavioral contract, mutation baseline/mechanism, right-level ownership, regression guard, and verification freshness. Load only for an applicable code/config/UI implementation or judgment stage.
-metadata:
-  opencode/autoinvoke: "false"
+description: Shared engineering contract for implementation and implementation judgment: behavioral contract, mutation baseline/mechanism, right-level ownership, regression guard, and verification freshness. Load before code/config/UI mutation or judgment, not for discovery, routing, or metadata-only work.
 ---
 
 # Change Contract
@@ -19,7 +17,11 @@ Before implementing a user-facing UI/config/API/workflow change, establish the b
 
 ## Before mutation
 
-Before the first repository mutation, load `git-provenance` and satisfy its mutation baseline for the actual worktree when repository-state provenance matters. Then inspect the relevant implementation, nearest callers/tests, project conventions, and existing owners. Do not introduce dependencies/generated files/broad rewrites/unrelated cleanup without separate authorization.
+Before the first repository mutation, load `git-provenance` and satisfy its mutation baseline for the actual worktree. That load is its own first step: perform it with no edit/write/patch/apply_patch action, since a handoff that merely mentions the skill does not load it. If `git-provenance` is unavailable, stop and do not edit.
+
+After that mandatory `git-provenance` step, if the task matches the description of a currently visible skill among `typescript-pro`, `golang-pro`, `rust-engineer`, `python-pro`, `cpp-pro`, `vue-expert`, or `react-expert`, invoke the skill with that id before editing that part. A matching description is sufficient: do not skip the call because the language is already known, and do not trigger only by file extension. Vendor MUST/strict/enum/dependency guidance is advisory under root §2.1; project conventions and the task prevail. An unavailable language skill does not block the edit; report `Skill: <id> unavailable`.
+
+Then inspect the relevant implementation, nearest callers/tests, project conventions, and existing owners. Do not introduce dependencies/generated files/broad rewrites/unrelated cleanup without separate authorization.
 
 For bounded semantic edits to source, tests, config, or documentation, prefer the runtime's **native patch/edit tools** when they are available and safe (use `apply_patch`/`patch` if supported, otherwise the native `edit` tool). Shell text processors, `sed`, `python3`, redirection, and ad-hoc scripts are not alternative editors merely for convenience, shorter commands, line-number targeting, or avoiding exact-match editing. Programmatic mutation is appropriate for genuinely mechanical/bulk transformations, when native editing cannot safely express the change, or when native editing is unavailable. Choose the narrowest reliable mechanism for that case; constrain targets and inspect the resulting diff/state after mutation. Tool choice never widens scope or correctness obligations.
 
@@ -29,7 +31,7 @@ For bounded semantic edits to source, tests, config, or documentation, prefer th
 
 For non-trivial implementation/fix work, choose the narrowest existing owner that can guarantee the established outcome across affected paths/states/callers/boundaries/lifecycle transitions. Trace the root operation and existing owners first. If a local owner cannot guarantee the outcome, move outward or escalate rather than stacking local guards. Moving outward does not strengthen the required product outcome.
 
-Keep the chosen boundary correct and maintainable: reuse existing semantics/primitives, clarify responsibilities and account for relevant failure/security/concurrency/recovery behavior proportional to contract/risk. Avoid test-specific branches, duplicate policy, compatibility tricks, speculative abstractions or temporary workarounds as substitutes for the correct owner. Keep explicitly accepted temporary workarounds within their accepted scope.
+Write code that is clear, simple, maintainable, and appropriately efficient for the actual workload and constraints. Keep the chosen boundary correct: reuse existing semantics/primitives, clarify responsibilities, and account for relevant failure/security/concurrency/recovery behavior proportional to contract/risk. Reject wrappers without a justified need, redundant complexity, and kludges; avoid test-specific branches, duplicate policy, compatibility tricks, speculative abstractions, or temporary workarounds as substitutes for the correct owner. Consult current official documentation or accepted standards when they materially inform correctness, security, compatibility, or maintainability. Correctness, security, actual constraints, and evidence outrank superficial brevity or speculative optimization. Do not use style preferences to widen scope, change permissions, or replace explicit requirements; keep explicitly accepted temporary workarounds within their authorized scope.
 
 ### Material architectural choice
 
@@ -67,7 +69,7 @@ Before exceeding a threshold, first consolidate redundant assertions, table-driv
 
 Evidence must support the exact current claim/state, not an earlier diff/ref/worktree. A mutation that can affect prior evidence stales that evidence unless unchanged effective behavior/state is established. Prefer narrow relevant checks first and broader checks when risk/scope requires them; never weaken tests/validation or hide failures to claim success.
 
-For non-trivial verification planning, evidence freshness, blocked-check handling, or broad readiness claims, load `verification-strategy`. Generated caches/build outputs from ordinary verification are effects to reconcile only when project policy or workflow-created-resource ownership makes them material.
+For verification planning, evidence freshness, blocked-check handling, or broad readiness claims, load `verification-strategy` only when this invocation itself plans verification broader than a local run or makes a broad readiness claim. Delegated `build` and `debugger` do not load it; they return the verification need to their parent. Generated caches/build outputs from ordinary verification are effects to reconcile only when project policy or workflow-created-resource ownership makes them material.
 
 ## Judgment consumption
 

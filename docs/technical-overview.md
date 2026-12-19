@@ -305,7 +305,7 @@ The pack contains 28 bundled skills:
 
 `api-designer`, `repository-workflow`, `cpp-pro`, `delegation-control`, `git-provenance`, `golang-pro`, `graymatter-memory`, `change-contract`, `open-code-review`, `open-code-review-delegate`, `output-formatting`, `persistent-planning`, `playwright-expert`, `pr-readiness`, `python-pro`, `react-expert`, `resource-lifecycle`, `rust-engineer`, `secure-code-guardian`, `session-evaluation-control`, `session-evidence`, `typescript-pro`, `ui-component-sources`, `ui-routing-control`, `ui-ux-pro-max`, `verification-strategy`, `vue-expert`, `workflow-control`.
 
-Pack-owned shared control skills are loaded explicitly by role/invocation boundary and do not autoinvoke. Specialist/advisory skills are discovered through the runtime/project-visible skill surface and loaded by the role that owns their integration.
+`change-contract` is advertised through the runtime skill surface and restricted by an explicit `skill` deny where a role must not load it. Among shared control contracts, autoinvoke remains false only where the audience is primary versus delegated within the same agent id. Specialist/advisory skills are discovered through the runtime/project-visible skill surface and loaded by the role that owns their integration.
 
 ---
 

@@ -25,7 +25,8 @@
         "Recall and checkpoint procedure",
         "Durable writes and evidence",
         "Corrections and fact curation",
-        "Tool contract quick reference"
+        "Tool contract quick reference",
+        "Store compatibility"
       ],
       "owned_capabilities": [
         "graymatter_tool_mechanics"
@@ -294,7 +295,7 @@
     {
       "path": "skills/api-designer/SKILL.md",
       "class": "vendor-advisory",
-      "directory_sha256": "9c70f0c0f071295aa013733d0d3d10cd11f636dc8952328e2be7a55f53e7eef2",
+      "directory_sha256": "1399be49e56bf73006a93e74c4e8599ec6e1e7907e7e74e33b820b25c2329493",
       "owned_capabilities": [],
       "consumed_capabilities": [],
       "typed_domains": [],
@@ -303,7 +304,7 @@
     {
       "path": "skills/cpp-pro/SKILL.md",
       "class": "vendor-advisory",
-      "directory_sha256": "82f7498c123648d4bc82795c9d0133eb9c7ddc58275979fee523b1f41ce8a141",
+      "directory_sha256": "f9ab6ce0e1fd0b855248bc460e7bd4fcce3061790c29ba227c75b1731078da23",
       "owned_capabilities": [],
       "consumed_capabilities": [],
       "typed_domains": [],
@@ -312,7 +313,7 @@
     {
       "path": "skills/golang-pro/SKILL.md",
       "class": "vendor-advisory",
-      "directory_sha256": "e2d98e29469080e9a8b99f761bfc5c8354a2f27b36e63fc926a47cb21d31d076",
+      "directory_sha256": "0a2035d3246656aa50cb4f110620f2c95a9a54ae9336caefcf698c53a8551b81",
       "owned_capabilities": [],
       "consumed_capabilities": [],
       "typed_domains": [],
@@ -321,7 +322,7 @@
     {
       "path": "skills/open-code-review/SKILL.md",
       "class": "vendor-advisory",
-      "directory_sha256": "0c8e9aa6c07f54f9ca5b890404e54a1a70178d66bc74e4771b3989c64587a5f9",
+      "directory_sha256": "afd90aae9beab1d48b4cbe9e70c3c63f96961f1eea6ecc04cbdda2bdb8c889d5",
       "owned_capabilities": [],
       "consumed_capabilities": [],
       "typed_domains": [],
@@ -339,7 +340,7 @@
     {
       "path": "skills/open-code-review-delegate/SKILL.md",
       "class": "vendor-advisory",
-      "directory_sha256": "daf736c6b0180edc4cf5099b66ab45008f650ea1ff2c248d6a12e3921f075a2e",
+      "directory_sha256": "d0cdfebcc9f08d299abf4f7ec469c9e1836fcc60e2f3782170836373057bf7ac",
       "owned_capabilities": [],
       "consumed_capabilities": [],
       "typed_domains": [],
@@ -357,7 +358,7 @@
     {
       "path": "skills/playwright-expert/SKILL.md",
       "class": "vendor-advisory",
-      "directory_sha256": "6b39269d7a20e52d7b720719ee5457266cbb28584d6beeb73f310e181e790bd7",
+      "directory_sha256": "76bc3d0bde5877f8d5b0e0e2f83277ff5420492922cf968b4bc95ed55a95e3e9",
       "owned_capabilities": [],
       "consumed_capabilities": [],
       "typed_domains": [],
@@ -366,7 +367,7 @@
     {
       "path": "skills/python-pro/SKILL.md",
       "class": "vendor-advisory",
-      "directory_sha256": "c0903b141d69c302e632185efb42ccd755d9d8db2ebd012d12acaddef423eb1b",
+      "directory_sha256": "d76de6f983a26b1ddf17bc8062a1d84581c0e256c34083a6b9ed33ed24feae20",
       "owned_capabilities": [],
       "consumed_capabilities": [],
       "typed_domains": [],
@@ -375,7 +376,7 @@
     {
       "path": "skills/react-expert/SKILL.md",
       "class": "vendor-advisory",
-      "directory_sha256": "be2e878d434964833f6f1fad726616ec8a0f6c9a83ab7b5bf0b8bbd5e413de48",
+      "directory_sha256": "461ba6cd000a159bc76c498376006210d820604a1d3046eac1e36e3b65297e15",
       "owned_capabilities": [],
       "consumed_capabilities": [],
       "typed_domains": [],
@@ -384,7 +385,7 @@
     {
       "path": "skills/rust-engineer/SKILL.md",
       "class": "vendor-advisory",
-      "directory_sha256": "6f7313eabb8af5c0e302083f0253d9ecdf26e2fc97a91de1aa581fa53cbbb4f4",
+      "directory_sha256": "4a45b47d06c8270237ab68cc109aa69cdf0af33d0c9d9efa6f047ee2ad553a69",
       "owned_capabilities": [],
       "consumed_capabilities": [],
       "typed_domains": [],
@@ -393,7 +394,7 @@
     {
       "path": "skills/secure-code-guardian/SKILL.md",
       "class": "vendor-advisory",
-      "directory_sha256": "9b70c62cb84e1af925e8684c75e2fa0c55fc87dbb3d77918fb6199e756dab91a",
+      "directory_sha256": "dece22388ec66186ca616bf7deb7620247128439a5474f18c53e56fec2dccbb6",
       "owned_capabilities": [],
       "consumed_capabilities": [],
       "typed_domains": [],
@@ -402,7 +403,7 @@
     {
       "path": "skills/typescript-pro/SKILL.md",
       "class": "vendor-advisory",
-      "directory_sha256": "ab8ceaa33f0265121f294571ef0da93a357e82e3db69d84fed9eb09e1fb07e94",
+      "directory_sha256": "16eea7544187e7ad41dbf252493bd4aadf90ca09889b266597fa28465805eeff",
       "owned_capabilities": [],
       "consumed_capabilities": [],
       "typed_domains": [],
@@ -429,7 +430,7 @@
     {
       "path": "skills/vue-expert/SKILL.md",
       "class": "vendor-advisory",
-      "directory_sha256": "2c2e09490dfa70f4e0278b7e2639e6e4f941cb54271294edd52747479290b616",
+      "directory_sha256": "e2d15c3564420dc6553404d91a57269a78ca07a0aa75bad946275bff7553333d",
       "owned_capabilities": [],
       "consumed_capabilities": [],
       "typed_domains": [],

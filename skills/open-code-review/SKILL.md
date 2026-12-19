@@ -63,6 +63,14 @@ ocr review --audience agent --background-file /path/to/context.md [user-args]
 
 Only one diff mode may be used: either range mode (`--from` with optional `--to`) or `--commit`; these modes are mutually exclusive.
 
+In OCR v1.14.15, native workspace Review captures tracked and non-ignored
+untracked files once; later edits are not included. It starts no external
+MCP server or setup command. Capture can fail rather than fall back to live
+reads, and some entries can be omitted (including oversized new untracked
+files and untracked nested repositories). Inspect selection and omissions
+before claiming coverage. Project rules are loaded separately at startup.
+Older versions may read the live workspace; do not assume snapshot behavior.
+
 ### GitHub PR Targets
 
 A PR number or URL identifies a pull request, not the current local branch.
@@ -93,9 +101,11 @@ revision selection, background context, and output path; adding Analysis must
 not change the requested review target.
 
 Omit `--analysis` for workspace reviews, `--preview`, `--resume`, and
-`--format sarif`, or when the user explicitly asks to skip Analysis. If the
-user explicitly requests Analysis in an unsupported mode, explain the conflict
-instead of silently changing the target or output format.
+`--format sarif`, or when the user explicitly asks to skip Analysis. OCR
+v1.14.15 supports fresh workspace Analysis using the same private snapshot as
+Review, but that upstream capability does not change this pack's workspace
+policy. If the user explicitly requests Analysis in a mode excluded here,
+explain the conflict instead of silently changing the target or output format.
 
 ### Agent Output
 
@@ -128,7 +138,7 @@ Use these when the task or environment needs them:
 - `--no-filter` — keep all review comments instead of running OCR's LLM post-filter
 - `--concurrency <n>` — max concurrent review groups; default `8`
 - `--timeout <minutes>` — timeout per concurrent task; default `15`
-- `--max-tools <n>` — max tool-call rounds per subtask; `0` uses the template default (`100`), values `1`-`49` are raised to `50`, and the resolved override only takes effect when it is greater than the template default (so this flag can raise the limit, not lower it)
+- `--max-tools <n>` — max tool-call rounds per Review subtask. In v1.14.15, `0` uses the template default (`100`), values `1`-`49` are raised to `50`, and the resolved positive value sets the cap exactly, including below the default. In v1.13.0 an override below the template default is ignored; verify installed-version semantics before relying on a lower cap. Analysis has its own separate investigation budget.
 - `--max-git-procs <n>` — max concurrent Git subprocesses; default `16`
 - `--max-tokens <n>` — per-group prompt token ceiling; `0` uses configured or template default
 - `--max-tokens-budget <n>` — total input+output token budget for the review; `0` means unlimited
@@ -162,8 +172,10 @@ repository, target mode, and compatible saved session. Range and commit
 reviews must match the original revisions. Workspace resume is supported
 when the parent run has a manifest and both the base commit and the selected
 uncommitted source changes still match the original run. Keep the worktree
-unchanged throughout the resumed run; workspace input is not sealed against
-concurrent edits. If the CLI rejects the session or input identity, report
+unchanged throughout the resumed run for compatibility with older versions.
+In v1.14.15 workspace resume verifies selected patches and uses the same
+capture for remaining tasks; later edits are not included. If the CLI rejects
+the session or input identity, report
 that rejection rather than resuming against a different target.
 
 Valid patterns:

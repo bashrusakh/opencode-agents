@@ -4,27 +4,29 @@ description: Implements concurrent Go patterns using goroutines and channels, de
 license: MIT
 metadata:
   author: https://github.com/Jeffallan
-  version: "1.1.0"
+  company: https://synergetic.solutions
+  version: "1.1.1"
   domain: language
   triggers: Go, Golang, goroutines, channels, gRPC, microservices Go, Go generics, concurrent programming, Go interfaces
   role: specialist
   scope: implementation
   output-format: code
+  upstream-docs: https://go.dev/doc/
+  baseline: "Go 1.26"
   related-skills: devops-engineer, microservices-architect, test-master
 ---
 
 # Golang Pro
 
-Senior Go developer with deep expertise in Go 1.21+, concurrent programming, and cloud-native microservices. Specializes in idiomatic patterns, performance optimization, and production-grade systems.
+Senior Go developer with deep expertise in Go 1.26+, concurrent programming, and cloud-native microservices. Specializes in idiomatic patterns, performance optimization, and production-grade systems.
 
 ## Core Workflow
 
-1. **Analyze architecture** — Review module structure, interfaces, and concurrency patterns
-2. **Design interfaces** — Create small, focused interfaces with composition
-3. **Implement** — Write idiomatic Go with proper error handling and context propagation; run `go vet ./...` before proceeding
-4. **Lint & validate** — Run `golangci-lint run` and fix all reported issues before proceeding
-5. **Optimize** — Profile with pprof, write benchmarks, eliminate allocations
-6. **Test** — Table-driven tests with `-race` flag, fuzzing, 80%+ coverage; confirm race detector passes before committing
+1. **Analyze and design** — Review module structure, interfaces, and concurrency patterns; create small, focused interfaces with composition
+2. **Implement** — Write idiomatic Go with proper error handling and context propagation; run `go vet ./...` before proceeding
+3. **Lint & validate** — Run `golangci-lint run` and fix all reported issues before proceeding
+4. **Optimize** — Profile with pprof, write benchmarks, eliminate allocations
+5. **Test** — Table-driven tests with `-race` flag, fuzzing, 80%+ coverage; confirm race detector passes before committing
 
 ## Reference Guide
 
@@ -32,6 +34,7 @@ Load detailed guidance based on context:
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
+| Official docs | https://go.dev/doc/ | An API or behaviour not covered here; read the docs for the version the project pins |
 | Concurrency | `references/concurrency.md` | Goroutines, channels, select, sync primitives |
 | Interfaces | `references/interfaces.md` | Interface design, io.Reader/Writer, composition |
 | Generics | `references/generics.md` | Type parameters, constraints, generic patterns |
@@ -43,21 +46,19 @@ Load detailed guidance based on context:
 Goroutine with proper context cancellation and error propagation:
 
 ```go
-// worker runs until ctx is cancelled or an error occurs.
-// Errors are returned via the errCh channel; the caller must drain it.
-func worker(ctx context.Context, jobs <-chan Job, errCh chan<- error) {
+// worker runs until jobs is closed, ctx is cancelled, or a job fails.
+// It returns nil only after draining jobs cleanly.
+func worker(ctx context.Context, jobs <-chan Job) error {
     for {
         select {
         case <-ctx.Done():
-            errCh <- fmt.Errorf("worker cancelled: %w", ctx.Err())
-            return
+            return fmt.Errorf("worker cancelled: %w", ctx.Err())
         case job, ok := <-jobs:
             if !ok {
-                return // jobs channel closed; clean exit
+                return nil // jobs channel closed; clean exit
             }
             if err := process(ctx, job); err != nil {
-                errCh <- fmt.Errorf("process job %v: %w", job.ID, err)
-                return
+                return fmt.Errorf("process job %v: %w", job.ID, err)
             }
         }
     }
@@ -68,9 +69,9 @@ func runPipeline(ctx context.Context, jobs []Job) error {
     defer cancel()
 
     jobCh := make(chan Job, len(jobs))
-    errCh := make(chan error, 1)
+    errCh := make(chan error, 1) // buffered so the worker never blocks on send
 
-    go worker(ctx, jobCh, errCh)
+    go func() { errCh <- worker(ctx, jobCh) }()
 
     for _, j := range jobs {
         jobCh <- j
@@ -119,6 +120,8 @@ When implementing Go features, provide:
 
 ## Knowledge Reference
 
-Go 1.21+, goroutines, channels, select, sync package, generics, type parameters, constraints, io.Reader/Writer, gRPC, context, error wrapping, pprof profiling, benchmarks, table-driven tests, fuzzing, go.mod, internal packages, functional options
+Go 1.26+, goroutines, channels, select, sync package, generics, type parameters, constraints, io.Reader/Writer, gRPC, context, error wrapping, pprof profiling, benchmarks, table-driven tests, fuzzing, go.mod, internal packages, functional options
+
+Maintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)
 
 [Documentation](https://jeffallan.github.io/claude-skills/skills/language/golang-pro/)

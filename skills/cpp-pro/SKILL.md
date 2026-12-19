@@ -4,12 +4,15 @@ description: Writes, optimizes, and debugs C++ applications using modern C++20/2
 license: MIT
 metadata:
   author: https://github.com/Jeffallan
+  company: https://synergetic.solutions
   version: "1.1.0"
   domain: language
   triggers: C++, C++20, C++23, modern C++, template metaprogramming, systems programming, performance optimization, SIMD, memory management, CMake
   role: specialist
   scope: implementation
   output-format: code
+  upstream-docs: https://en.cppreference.com/
+  baseline: "C++ 20"
   related-skills: rust-engineer, embedded-systems
 ---
 
@@ -31,6 +34,7 @@ Load detailed guidance based on context:
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
+| Official docs | https://en.cppreference.com/ | An API or behaviour not covered here; read the docs for the version the project pins |
 | Modern C++ Features | `references/modern-cpp.md` | C++20/23 features, concepts, ranges, coroutines |
 | Template Metaprogramming | `references/templates.md` | Variadic templates, SFINAE, type traits, CRTP |
 | Memory & Performance | `references/memory-performance.md` | Allocators, SIMD, cache optimization, move semantics |
@@ -113,5 +117,7 @@ When implementing C++ features, provide:
 3. CMakeLists.txt updates (if applicable)
 4. Test file demonstrating usage
 5. Brief explanation of design decisions and performance characteristics
+
+Maintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)
 
 [Documentation](https://jeffallan.github.io/claude-skills/skills/language/cpp-pro/)

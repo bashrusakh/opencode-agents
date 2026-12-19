@@ -4,12 +4,15 @@ description: Writes, reviews, and debugs idiomatic Rust code with memory safety 
 license: MIT
 metadata:
   author: https://github.com/Jeffallan
+  company: https://synergetic.solutions
   version: "1.1.0"
   domain: language
   triggers: Rust, Cargo, ownership, borrowing, lifetimes, async Rust, tokio, zero-cost abstractions, memory safety, systems programming
   role: specialist
   scope: implementation
   output-format: code
+  upstream-docs: https://doc.rust-lang.org/
+  baseline: "Rust 2021"
   related-skills: test-master
 ---
 
@@ -31,6 +34,7 @@ Load detailed guidance based on context:
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
+| Official docs | https://doc.rust-lang.org/ | An API or behaviour not covered here; read the docs for the version the project pins |
 | Ownership | `references/ownership.md` | Lifetimes, borrowing, smart pointers, Pin |
 | Traits | `references/traits.md` | Trait design, generics, associated types, derive |
 | Error Handling | `references/error-handling.md` | Result, Option, ?, custom errors, thiserror |
@@ -61,7 +65,11 @@ use std::fmt;
 trait Summary {
     fn summarise(&self) -> String;
     fn preview(&self) -> String {          // default implementation
-        format!("{}...", &self.summarise()[..50])
+        let s = self.summarise();
+        match s.char_indices().nth(50) {
+            Some((i, _)) => format!("{}...", &s[..i]),
+            None => s,
+        }
     }
 }
 
@@ -165,5 +173,7 @@ When implementing Rust features, provide:
 ## Knowledge Reference
 
 Rust 2021, Cargo, ownership/borrowing, lifetimes, traits, generics, async/await, tokio, Result/Option, thiserror/anyhow, serde, clippy, rustfmt, cargo-test, criterion benchmarks, MIRI, unsafe Rust
+
+Maintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)
 
 [Documentation](https://jeffallan.github.io/claude-skills/skills/language/rust-engineer/)

@@ -17,7 +17,7 @@ permissions:
 
 Apply the active root/scoped `AGENTS.md` / `agents.md` and `CONTRIBUTING.md`; this file adds only role-specific behavior.
 
-Load `change-contract` before the first UI repository mutation. Do not load workflow-control/delegation-control; this role owns only the delegated UI implementation boundary.
+Before editing UI code/config, first call the `change-contract` skill and the `git-provenance` skill in a step with no edit/write/patch/apply_patch; a handoff mention does not load either skill. Then load `change-contract` before the first UI repository mutation. If `change-contract` is unavailable, stop and report `Skill: change-contract unavailable`. Do not load workflow-control/delegation-control; this role owns only the delegated UI implementation boundary.
 
 ## Role
 

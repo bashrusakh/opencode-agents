@@ -7,6 +7,7 @@
 - Adds maintenance-only `PROJECT_RULES.md` and refreshes CONTRIBUTING, README, the semantic design manual and source audit; vendor guidance remains advisory.
 - Synchronizes the managed Alibaba Open Code Review skill content and its hash-anchored vendor-directory provenance digest. Reviewer activation ownership and mandatory delegate preflight are unchanged.
 - Aligns existing validation anchors and tooling with the consolidated wording. No new runtime agent, skill, stage, gate, eval scenario or parameter is introduced. Candidate gates are structural/static evidence; no behavioral replay is claimed.
+- Reclassifies `change-contract` from a hidden control contract to an advertised skill (`opencode/autoinvoke` enabled) restricted by an explicit `skill` deny in read-only roles; shared-control autoinvoke remains false only where the audience is primary versus delegated within the same agent id. Makes `git-provenance` mandatory before the first mutation, adds matching-language skill routing before edits (vendor strictness stays advisory and an unavailable language skill does not block), and narrows `verification-strategy` activation to invocations that actually plan broader-than-local verification or a broad readiness claim.
 
 See `docs/releases/v31.26.md`.
 

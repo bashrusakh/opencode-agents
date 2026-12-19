@@ -4,13 +4,16 @@ description: Use when building React 18+ applications in .jsx or .tsx files, Nex
 license: MIT
 metadata:
   author: https://github.com/Jeffallan
+  company: https://synergetic.solutions
   version: "1.1.0"
   domain: frontend
   triggers: React, JSX, hooks, useState, useEffect, useContext, Server Components, React 19, Suspense, TanStack Query, Redux, Zustand, component, frontend
   role: specialist
   scope: implementation
   output-format: code
-  related-skills: fullstack-guardian, playwright-expert, test-master
+  upstream-docs: https://react.dev/
+  baseline: "React 18"
+  related-skills: fullstack-guardian, playwright-expert, test-master, firebase-expert
 ---
 
 # React Expert
@@ -42,6 +45,7 @@ Load detailed guidance based on context:
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
+| Official docs | https://react.dev/ | An API or behaviour not covered here; read the docs for the version the project pins |
 | Server Components | `references/server-components.md` | RSC patterns, Next.js App Router |
 | React 19 | `references/react-19-features.md` | use() hook, useActionState, forms |
 | State Management | `references/state-management.md` | Context, Zustand, Redux, TanStack |
@@ -147,5 +151,7 @@ When implementing React features, provide:
 ## Knowledge Reference
 
 React 19, Server Components, use() hook, Suspense, TypeScript, TanStack Query, Zustand, Redux Toolkit, React Router, React Testing Library, Vitest/Jest, Next.js App Router, accessibility (WCAG)
+
+Maintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)
 
 [Documentation](https://jeffallan.github.io/claude-skills/skills/frontend/react-expert/)

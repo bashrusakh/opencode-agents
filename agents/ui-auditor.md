@@ -14,6 +14,9 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
+  - action: skill
+    resource: change-contract
+    effect: deny
 ---
 
 ## Shared contract
