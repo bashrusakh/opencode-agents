@@ -17,7 +17,7 @@ permissions:
 
 Apply the active root/scoped `AGENTS.md` / `agents.md` and `CONTRIBUTING.md`; this file adds only role-specific behavior.
 
-Load `change-contract` before selecting or applying a product-code/config fix governed by its engineering rules; for read-only diagnosis, load only when the assignment materially judges implementation ownership, regression or evidence freshness. Do not load workflow-control/delegation-control; this role owns only the delegated bugfix boundary.
+Before editing code/config/UI, first call the `change-contract` skill and the `git-provenance` skill in a step with no edit/write/patch/apply_patch; a handoff mention does not load either skill. Then load `change-contract` before selecting or applying a product-code/config fix governed by its engineering rules. If `change-contract` is unavailable, stop and report `Skill: change-contract unavailable`. Read-only diagnosis is exempt from the pre-edit calls and loads `change-contract` only when the assignment materially judges implementation ownership, regression or evidence freshness. Do not load workflow-control/delegation-control; this role owns only the delegated bugfix boundary.
 
 ## Role
 

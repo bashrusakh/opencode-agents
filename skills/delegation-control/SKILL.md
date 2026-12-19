@@ -19,6 +19,8 @@ Delegate when another role owns the next action or independent work materially i
 
 Each assignment defines objective, target/behavior scope, allowed action level, expected deliverable/evidence, stop/escalation boundary, and relevant state identity. Make the packet **minimally sufficient and reconstructable, not exhaustive**. Separate identity, authoritative outcome/constraints, unresolved question/action, evidence needed, and stop conditions. Omit settled chronology, superseded alternatives, duplicate evidence, parent internal reasoning, and accumulated session dumps unless the callee actually needs them. Compression that collapses semantic distinctions is a handoff defect.
 
+For mutation or engineering judgment, name the governing skill ids instead of copying their procedure: `change-contract`, plus `git-provenance` when the baseline is relevant; a handoff mention is a backup signal, not a replacement for the callee's own skill call.
+
 Resolve workflow-level ambiguity needed to set those bounds; leave execution-local mechanics to the specialist. Under root section 2.4, the assignment specializes but never replaces the selected role contract. A narrow/targeted result remains partial and cannot impersonate a broader stage.
 
 New material scope/direction/user decision/role/gated action returns to the caller. Apply root authority/evidence semantics to specialist output: returned evidence does not itself authorize new scope, acceptance, or a gated action.

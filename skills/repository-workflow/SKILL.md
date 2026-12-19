@@ -35,7 +35,7 @@ Build release notes/check inputs from actual repository history, relevant PR/iss
 
 Discover applicable repository publication/template guidance before drafting a public PR/issue/release artifact when the resource requires it. For PR metadata, do not infer that no template/guidance exists merely because it is absent from the current worktree; consult available repository-host metadata when needed.
 
-For substantial PR/issue/release/review artifacts, load `output-formatting` when destination-specific formatting materially helps. After creation/update, verify the published resource identity plus material metadata/body before reporting publication complete. Reconcile workflow-created temporary resources through `resource-lifecycle` when applicable.
+Use the root-level activation rule for `output-formatting`; load `output-formatting` when destination-specific formatting is required by that rule. After creation/update, verify the published resource identity plus material metadata/body before reporting publication complete. Reconcile workflow-created temporary resources through `resource-lifecycle` when applicable.
 
 ## Resource result contract
 

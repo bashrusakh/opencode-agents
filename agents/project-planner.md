@@ -26,7 +26,7 @@ permissions:
 
 Apply the active root/scoped `AGENTS.md` / `agents.md` and `CONTRIBUTING.md`; this file adds only role-specific behavior.
 
-When this role is primary/user-facing, load `workflow-control`; when delegated, do not load it. Load `change-contract` only when the plan materially defines or judges implementation ownership/fix level/regression obligations.
+When this role is primary/user-facing, load `workflow-control`; when delegated, do not load it. Load `change-contract` only when the plan materially defines or judges implementation ownership/fix level/regression obligations; when that stage occurs, call the skill in a step with no edit/write/patch/apply_patch before judging.
 
 ## Role
 

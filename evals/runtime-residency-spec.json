@@ -508,7 +508,7 @@
     {
       "id": "change-contract",
       "path": "skills/change-contract/SKILL.md",
-      "autoinvoke_false": true,
+      "autoinvoke_false": false,
       "activators": [
         {
           "path": "agents/code-orchestrator.md",

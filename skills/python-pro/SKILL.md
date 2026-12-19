@@ -4,12 +4,15 @@ description: Use when building Python 3.11+ applications requiring type safety, 
 license: MIT
 metadata:
   author: https://github.com/Jeffallan
+  company: https://synergetic.solutions
   version: "1.1.0"
   domain: language
   triggers: Python development, type hints, async Python, pytest, mypy, dataclasses, Python best practices, Pythonic code
   role: specialist
   scope: implementation
   output-format: code
+  upstream-docs: https://docs.python.org/3/
+  baseline: "Python 3.11"
   related-skills: fastapi-expert, devops-engineer
 ---
 
@@ -34,7 +37,7 @@ Modern Python 3.11+ specialist focused on type-safe, async-first, production-rea
 4. **Test** — Create comprehensive pytest suite with >90% coverage
 5. **Validate** — Run `mypy --strict`, `black`, `ruff`
    - If mypy fails: fix type errors reported and re-run before proceeding
-   - If tests fail: debug assertions, update fixtures, and re-run until the relevant tests pass
+   - If tests fail: debug assertions, update fixtures, and iterate until green
    - If ruff/black reports issues: apply auto-fixes, then re-validate
 
 ## Reference Guide
@@ -43,6 +46,7 @@ Load detailed guidance based on context:
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
+| Official docs | https://docs.python.org/3/ | An API or behaviour not covered here; read the docs for the version the project pins |
 | Type System | `references/type-system.md` | Type hints, mypy, generics, Protocol |
 | Async Patterns | `references/async-patterns.md` | async/await, asyncio, task groups |
 | Standard Library | `references/standard-library.md` | pathlib, dataclasses, functools, itertools |
@@ -175,5 +179,7 @@ When implementing Python features, provide:
 ## Knowledge Reference
 
 Python 3.11+, typing module, mypy, pytest, black, ruff, dataclasses, async/await, asyncio, pathlib, functools, itertools, Poetry, Pydantic, contextlib, collections.abc, Protocol
+
+Maintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)
 
 [Documentation](https://jeffallan.github.io/claude-skills/skills/language/python-pro/)

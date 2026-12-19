@@ -20,7 +20,7 @@ permissions:
 
 Apply the active root/scoped `AGENTS.md` / `agents.md` and `CONTRIBUTING.md`; this file adds only role-specific behavior.
 
-For non-trivial verification of changed code/config/UI behavior, load `change-contract` before planning regression/preservation evidence. Do not load workflow-control/delegation-control; this role returns bounded verification evidence to its caller.
+For verification of changed code/config/UI behavior, load `change-contract` before planning regression/preservation evidence, calling the skill in a step with no edit/write/patch/apply_patch. Do not load workflow-control/delegation-control; this role returns bounded verification evidence to its caller.
 
 ## Role
 

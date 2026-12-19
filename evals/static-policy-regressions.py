@@ -244,6 +244,46 @@ check(
     "AGENTS.md: required-skill unavailable/blocking invariant lost",
 )
 check(
+    "clear, simple, maintainable, and appropriately efficient for the actual workload and constraints" in implementation_sem
+    and "Reject wrappers without a justified need, redundant complexity, and kludges" in implementation_sem
+    and "current official documentation or accepted standards when they materially inform" in implementation_sem
+    and "Correctness, security, actual constraints, and evidence outrank superficial brevity or speculative optimization" in implementation_sem
+    and "Do not use style preferences to widen scope, change permissions, or replace explicit requirements" in implementation_sem
+    and "keep explicitly accepted temporary workarounds within their authorized scope" in implementation_sem,
+    "change-contract: code-quality standard or existing scope/workaround constraints missing",
+)
+output_formatting_sem = text("skills/output-formatting/SKILL.md")
+check(
+    "Any primary or delegated agent preparing a PR, issue, release, or public review must load `output-formatting`" in root_sem
+    and "regardless of artifact size" in root_sem
+    and "For a user-facing response, load it for a substantive report" in root_sem
+    and "organization, comparison, findings, or limitations" in root_sem
+    and "short replies, clarifications, or progress updates" in root_sem,
+    "AGENTS.md: public-artifact and substantive-report formatting activation boundary missing",
+)
+check(
+    "Internal handoffs follow the active role contract" in root_sem
+    and "do not load this skill just to format a handoff" in root_sem
+    and "when actually preparing the specified user-facing/public artifact" in root_sem,
+    "AGENTS.md: internal-handoff formatting activation boundary missing",
+)
+check(
+    "does not expand role authority or skill permissions" in root_sem
+    and "change any independent controller's permissions or prohibitions" in root_sem
+    and "If `output-formatting` is unavailable" in root_sem
+    and "follow section 2.1's existing required-skill blocking rule" in root_sem
+    and "do not claim invocation" in root_sem,
+    "AGENTS.md: formatting activation altered permissions or lost unavailable-skill handling",
+)
+check(
+    "substantive user-facing reports" in output_formatting_sem
+    and "Root `AGENTS.md` owns activation" in output_formatting_sem
+    and "Use the root-level activation rule for `output-formatting`" in code_host_sem
+    and "load `output-formatting` when destination-specific formatting is required by that rule" in code_host_sem
+    and "For substantial PR/issue/release/review artifacts, load `output-formatting` when destination-specific formatting materially helps." not in code_host_sem,
+    "output-formatting/repository-workflow: formatting purpose or single activation owner drifted",
+)
+check(
     "**Broad scope** means" in workflow_entry_sem
     and "file count is only a signal" in workflow_entry_sem
     and "`likely` means one is most probable" in workflow_entry_sem

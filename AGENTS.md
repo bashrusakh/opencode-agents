@@ -119,6 +119,13 @@ After an applicable entry/owner contract selects the role, detailed execution be
 
 ## 5. User-facing output and final claims
 
-Public artifacts follow destination/project templates. Changelog/release/review statements describe actual established changes/evidence rather than intended work. For substantial destination-specific public formatting, use the applicable pack-owned formatting procedure when the active workflow requests it.
+Public artifacts follow destination/project templates. Changelog/release/review statements describe actual established changes/evidence rather than intended work. `output-formatting` owns destination-specific formatting under the activation rule below.
+
+Output-formatting activation:
+- Any primary or delegated agent preparing a PR, issue, release, or public review must load `output-formatting`, regardless of artifact size.
+- For a user-facing response, load it for a substantive report when organization, comparison, findings, or limitations materially shape the presentation; do not load it for short replies, clarifications, or progress updates.
+- Internal handoffs follow the active role contract: do not load this skill just to format a handoff, but load it when actually preparing the specified user-facing/public artifact.
+
+This activation does not expand role authority or skill permissions, change any independent controller's permissions or prohibitions, or grant publication authority. If `output-formatting` is unavailable, disclose that and follow section 2.1's existing required-skill blocking rule; do not claim invocation.
 
 Never imply a blocked, unavailable, skipped, stale, or unverified stage completed. Report the result/finding, evidence actually established for the current state, material remaining blockers/risks, and any unresolved scope/authority boundary relevant to the recipient. When consolidating another agent's result, preserve distinct substantive findings, failures, deviations, unresolved decisions, recommendations relevant to the deliverable, and consequential evidence/coverage limits with their actual status. Blocking status determines progression, not reporting eligibility. Deduplicate equivalent results and omit superseded details, not live or adjudicated findings. If the recipient requested a full specialist report, preserve its complete requested content separately from synthesis. A role-specific or workflow-control final-report contract may add fields, but cannot strengthen an unsupported claim.

@@ -143,6 +143,11 @@ After Git exits successfully, read the entire file in bounded chunks; do not ins
 
 For workspace-untracked entries, read the complete file directly with `cat -- "$path"`; do not use `git diff` for content that Git has not tracked.
 
+These delegate commands inspect the live workspace; OCR v1.14.15's private
+snapshot guarantee for native `ocr review` does not seal host reads in
+delegation mode. Reconcile workspace changes during review against the
+target identity before claiming coverage.
+
 Read surrounding code/tests/config/history only as needed to judge the change and its affected invariant. Do not substitute a different checkout/state for a target-bound review.
 
 ## Step 5 — Host reviewer performs the review

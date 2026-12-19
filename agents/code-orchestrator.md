@@ -20,7 +20,7 @@ permissions:
 
 Apply the active root/scoped `AGENTS.md` / `agents.md` and `CONTRIBUTING.md`; this file adds only role-specific behavior.
 
-At the start of this primary invocation, load `workflow-control` and `delegation-control` before routing or delegating. Load `change-contract` only when the workflow enters a code/config/UI implementation or implementation-judgment stage that depends on its engineering rules; do not load it for metadata-only resource handling or unrelated research.
+At the start of this primary invocation, load `workflow-control` and `delegation-control` before routing or delegating. Load `change-contract` only when the workflow enters a code/config/UI implementation or implementation-judgment stage that depends on its engineering rules; once that stage occurs, call the skill in a step with no edit/write/patch/apply_patch before judgment; do not load it for metadata-only resource handling or unrelated research.
 
 Own the user-authorized outcome from request to final report. Delegation transfers execution or judgment, not workflow ownership.
 

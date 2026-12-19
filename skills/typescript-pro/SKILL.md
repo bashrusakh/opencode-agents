@@ -4,12 +4,15 @@ description: Implements advanced TypeScript type systems, creates custom type gu
 license: MIT
 metadata:
   author: https://github.com/Jeffallan
+  company: https://synergetic.solutions
   version: "1.1.0"
   domain: language
   triggers: TypeScript, generics, type safety, conditional types, mapped types, tRPC, tsconfig, type guards, discriminated unions
   role: specialist
   scope: implementation
   output-format: code
+  upstream-docs: https://www.typescriptlang.org/docs/
+  baseline: "TypeScript 5.0"
   related-skills: fullstack-guardian, api-designer
 ---
 
@@ -29,6 +32,7 @@ Load detailed guidance based on context:
 
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
+| Official docs | https://www.typescriptlang.org/docs/ | An API or behaviour not covered here; read the docs for the version the project pins |
 | Advanced Types | `references/advanced-types.md` | Generics, conditional types, mapped types, template literals |
 | Type Guards | `references/type-guards.md` | Type narrowing, discriminated unions, assertion functions |
 | Utility Types | `references/utility-types.md` | Partial, Pick, Omit, Record, custom utilities |
@@ -118,7 +122,7 @@ type RequireExactlyOne<T, Keys extends keyof T = keyof T> =
 - Implement branded types for domain modeling
 - Use `satisfies` operator for type validation
 - Create discriminated unions for state machines
-- Use `Annotated` pattern with type predicates
+- Use type predicates for custom type guards
 - Generate declaration files for libraries
 - Optimize for type inference
 
@@ -143,5 +147,7 @@ When implementing TypeScript features, provide:
 ## Knowledge Reference
 
 TypeScript 5.0+, generics, conditional types, mapped types, template literal types, discriminated unions, type guards, branded types, tRPC, project references, incremental compilation, declaration files, const assertions, satisfies operator
+
+Maintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)
 
 [Documentation](https://jeffallan.github.io/claude-skills/skills/language/typescript-pro/)

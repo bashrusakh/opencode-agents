@@ -17,7 +17,7 @@ permissions:
 
 Apply the active root/scoped `AGENTS.md` / `agents.md` and `CONTRIBUTING.md`; this file adds only role-specific behavior.
 
-Load `change-contract` only before a semantic repository/config edit whose correctness depends on shared implementation/regression rules. Pure runtime diagnostics or authorized operational actions stay under this role contract and the caller-supplied action ceiling.
+Before editing code/config/UI, first call the `change-contract` skill and the `git-provenance` skill in a step with no edit/write/patch/apply_patch; a handoff mention does not load either skill. Then load `change-contract` only before a semantic repository/config edit whose correctness depends on shared implementation/regression rules. If `change-contract` is unavailable, stop and report `Skill: change-contract unavailable`. Exemption: pure runtime diagnostics or authorized operational actions without a repository edit stay under this role contract and the caller-supplied action ceiling.
 
 ## Role
 
