@@ -1,5 +1,15 @@
 # Changelog
 
+## v31.27 candidate
+
+- Synchronizes bundled upstream skills: GrayMatter guidance to v0.22.0 (degraded vector-recall diagnostics, store backup/restore and rollback limits; no store upgrade is authorized), Open Code Review guidance to v1.14.15 (workspace snapshot capture and omissions, resume identity, `--max-tools` semantics, and the delegation caveat that host reads inspect the live workspace), and the ten Jeffallan skills to v0.6.2 with Nuxt coverage preserved (`vue-expert` keeps `references/nuxt.md` and adds a non-Nuxt SSR reference). Vendor guidance remains advisory.
+- Tightens contract loading: `change-contract` is advertised through the runtime skill surface instead of hidden, with an explicit `skill` deny in seven roles that must not load it; editing roles must call `change-contract` and `git-provenance` in a no-edit step before the first edit; `change-contract` makes the `git-provenance` baseline its own first step, routes to a matching visible language skill before editing, and narrows `verification-strategy` to invocations that plan broader-than-local verification or a broad readiness claim.
+- Moves `output-formatting` activation into root `AGENTS.md` (mandatory when preparing a PR, issue, release or public review; for substantive user-facing reports when organization, comparison, findings or limitations materially shape presentation; not for short replies or progress updates; internal handoffs only when actually preparing the specified artifact) and adds a clear-code standard to `change-contract` (simple, maintainable code; no unjustified wrappers or kludges; official documentation when material).
+- Repository automation: adds Renovate configuration with CI-gated selective automerge limited to Python patch releases; runs the existing candidate gates on pull requests with the shared `.python-version` pin; validates Renovate configuration when it or the CI workflow changes without rebuilding for Renovate-only changes; cancels superseded pull-request checks while base-branch and manual runs stay independent; reconciles merge-readiness labels through a trigger-only shim to the trusted central workflow.
+- No runtime agent, workflow stage, release gate or model-routing rule is added, and the explicit `change-contract` deny is the only permission-surface change. Candidate gates are structural/static evidence; no behavioral replay is claimed.
+
+See `docs/releases/v31.27.md`.
+
 ## v31.26 candidate
 
 - Consolidates the root semantic policy and all 19 agent contracts around shared authority/evidence, workflow ownership, delegation/verification, PR lifecycle and session-evaluation rules; explicit contract changes cover specialist-result retention, terminal child-result consumption, safe recovery and progress reporting.
