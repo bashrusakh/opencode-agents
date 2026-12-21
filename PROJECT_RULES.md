@@ -16,7 +16,7 @@ These rules govern maintenance of this pack, not agent work in an installed targ
 
 ## Writing and reviewing Markdown
 
-This standard covers the pack’s README and other maintained Markdown. In role and skill files, apply them to explanatory prose while preserving front matter, activation conditions and decision boundaries. Choose the patterns that fit the page. A short answer can stand alone.
+This standard covers the pack’s README and other maintained Markdown. In role and skill files, apply this standard to explanatory prose while preserving front matter, activation conditions and decision boundaries. Choose the patterns that fit the page. A short answer can stand alone.
 
 ### Start with the reader’s question
 
