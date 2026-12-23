@@ -29,6 +29,8 @@ The **evidentiary state of a public report must match the state claimed by that 
 
 Search existing issues when repository access makes that relevant before creating a duplicate. Draft/open an issue only when issue creation is in scope and authorized by the active `workflow-control` gate. Treat repository implementation as a separate deliverable: request an implementation stage only when changed code/config/UI/tests/docs is separately established as requested scope.
 
+When a later PR resolves that issue, carry its canonical identity into PR metadata using the host closing reference as `pr-readiness` requires.
+
 ## Release / host publication
 
 Build release notes/check inputs from actual repository history, relevant PR/issues, current code state, and current verification evidence. Repository changelog/docs/config edits remain a separate implementation stage. Tag/release/public publication stays under the active `workflow-control` gate.
