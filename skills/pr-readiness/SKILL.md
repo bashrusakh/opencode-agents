@@ -16,7 +16,7 @@ During active work on an owned PR, intermediate Draft publication is allowed onl
 - the `git-provenance` publication checkpoint is satisfied for the current batch;
 - the batch remains inside the authorized PR scope;
 - applicable implementation/verification evidence is fresh enough for that batch and failures/blockers are stated honestly;
-- the PR remains Draft and its current metadata is not misleading.
+- the PR remains Draft and its current metadata is not misleading, with the issue-closing reference already present when the PR resolves an issue.
 
 An intermediate Draft push does not require a separate `@tester` invocation or final `@reviewer` merely because a batch ended. Once the current repository state may be the final content candidate, do not publish it as another intermediate batch: freeze/commit it locally and enter the Candidate HEAD sequence.
 
@@ -49,7 +49,7 @@ The default Ready evidence contract requires all applicable conditions below for
 - **Identity/provenance** — the `git-provenance` checkpoint is current, base drift is reconciled, and remote PR head equals the reviewed Candidate HEAD.
 - **CI/status** — required/task-relevant remote checks whose evidence is legitimately available before the Ready transition are complete and successful when applicable. A host status token is evidence of state, not a semantic classification by itself: distinguish an executed/pending/failed check from a check awaiting approval, lifecycle transition, or another prerequisite before treating its absence as a Ready blocker.
 - **Repository prerequisites** — every repository-defined prerequisite applicable to the change is satisfied. A prerequisite may require a decision or approval recorded outside the PR, including a discussion, issue, RFC, forum, mailing list, or another repository-defined process. Determine both applicability and satisfaction from authoritative repository policy, maintainer decisions, and current authoritative repository/review/status signals. The external artifact being open, closed, or merely linked is not by itself proof that the prerequisite is unresolved or resolved. Block Ready only while the required decision/approval itself remains unresolved, or while repository policy explicitly requires another still-unsatisfied state. Once the prerequisite is satisfied, do not wait for the external artifact to be closed unless closure itself is an explicit repository requirement.
-- **Metadata** — title/body describe the final candidate, actual validation, current scope, and any applicable prerequisite outcome without claiming agreement that the authoritative record does not establish.
+- **Metadata** — title/body describe the final candidate, actual validation, current scope, and any applicable prerequisite outcome without claiming agreement that the authoritative record does not establish. When the PR resolves an issue, the body carries the host's exact closing keyword (GitHub's is `Fixes #N`); a plain link or `Related to #N` does not close the issue.
 
 Repository-prerequisite evidence is workflow state, not Candidate-HEAD content evidence. Refresh any applicable externally held decision/approval state immediately before Ready when it can have changed independently of the code; an unchanged Candidate HEAD does not keep that evidence fresh.
 
