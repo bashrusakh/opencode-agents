@@ -1890,6 +1890,39 @@
               "earlier result is stale"
             ]
           ]
+        },
+        {
+          "path": "skills/code-quality/SKILL.md",
+          "mode": "reference",
+          "activation_signature": [
+            [
+              "evidence validity, preservation, and freshness"
+            ]
+          ],
+          "forbidden_redefinition": {
+            "window_lines": 18,
+            "groups": [
+              [
+                "exact current claim",
+                "exact current state",
+                "target.*current state",
+                "current claim/state"
+              ],
+              [
+                "mutation.*stale",
+                "prior evidence is stale",
+                "evidence.*stale",
+                "state changes.*re-run"
+              ],
+              [
+                "never weaken",
+                "weaken.*tests",
+                "manufactur.*pass",
+                "hide failures"
+              ]
+            ],
+            "min_groups": 3
+          }
         }
       ],
       "pack_skill_guard": {
@@ -2365,6 +2398,141 @@
               ]
             ]
           }
+        },
+        {
+          "path": "skills/code-quality/SKILL.md",
+          "mode": "reference",
+          "activation_signature": [
+            [
+              "`change-contract` owns how to make an implementation"
+            ]
+          ],
+          "forbidden_redefinition": {
+            "window_lines": 18,
+            "groups": [
+              [
+                "right-level implementation boundary",
+                "behavioral contract"
+              ],
+              [
+                "regression guard"
+              ],
+              [
+                "verification freshness",
+                "stale evidence"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "code_quality_model",
+      "owner": "skills/code-quality/SKILL.md",
+      "owner_signature": [
+        [
+          "## Quality standard"
+        ],
+        [
+          "## Review lenses"
+        ],
+        [
+          "counterfactual"
+        ],
+        [
+          "before and after"
+        ],
+        [
+          "## Finding contract"
+        ],
+        [
+          "confirmed defect"
+        ]
+      ],
+      "consumers": [
+        {
+          "path": "agents/reviewer.md",
+          "mode": "consume",
+          "activation_signature": [
+            [
+              "`code-quality` Quality standard"
+            ]
+          ],
+          "forbidden_redefinition": {
+            "window_lines": 18,
+            "groups": [
+              [
+                "counterfactual"
+              ],
+              [
+                "before and after",
+                "before/after"
+              ],
+              [
+                "proof ladder"
+              ]
+            ]
+          }
+        },
+        {
+          "path": "agents/build.md",
+          "mode": "specialize",
+          "activation_signature": [
+            [
+              "`code-quality` Quality standard"
+            ]
+          ]
+        },
+        {
+          "path": "agents/debugger.md",
+          "mode": "specialize",
+          "activation_signature": [
+            [
+              "`code-quality` Quality standard"
+            ]
+          ]
+        },
+        {
+          "path": "agents/tester.md",
+          "mode": "consume",
+          "activation_signature": [
+            [
+              "`code-quality` Quality standard"
+            ]
+          ],
+          "forbidden_redefinition": {
+            "window_lines": 18,
+            "groups": [
+              [
+                "counterfactual"
+              ],
+              [
+                "before and after",
+                "before/after"
+              ],
+              [
+                "proof ladder"
+              ]
+            ]
+          }
+        },
+        {
+          "path": "agents/ui-implementer.md",
+          "mode": "specialize",
+          "activation_signature": [
+            [
+              "`code-quality` Quality standard"
+            ]
+          ]
+        },
+        {
+          "path": "agents/devops.md",
+          "mode": "specialize",
+          "activation_signature": [
+            [
+              "`code-quality` Quality standard"
+            ]
+          ]
         }
       ]
     },

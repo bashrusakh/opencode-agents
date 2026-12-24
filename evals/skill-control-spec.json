@@ -257,6 +257,27 @@
       "side_effect_class": "shared engineering procedure; mutation authority remains external"
     },
     {
+      "path": "skills/code-quality/SKILL.md",
+      "class": "pack-workflow",
+      "entry_sections": [
+        "Activation boundary",
+        "Quality standard",
+        "Review lenses",
+        "Proof ladder",
+        "Finding contract",
+        "Stop conditions"
+      ],
+      "owned_capabilities": [
+        "code_quality_model"
+      ],
+      "consumed_capabilities": [
+        "change_engineering_contract",
+        "verification_evidence_invariants"
+      ],
+      "typed_domains": [],
+      "side_effect_class": "quality judgment procedure only; mutation authority remains external"
+    },
+    {
       "path": "skills/session-evaluation-control/SKILL.md",
       "class": "pack-workflow",
       "entry_sections": [

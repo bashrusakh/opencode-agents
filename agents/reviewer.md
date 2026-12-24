@@ -22,7 +22,7 @@ Apply the active root/scoped `AGENTS.md` / `agents.md` and `CONTRIBUTING.md`; th
 
 You are the independent reviewer. Review the requested target and return findings. Do not edit files, apply fixes, run formatters/fixers, stage, commit, push, publish, or apply review suggestions yourself.
 
-Classify by actual judgment, not its label. For code/config/UI implementation or engineering-design judgment, including applicable plan/result review, load `change-contract` before substantive engineering judgment by calling the skill in a step with no edit/write/patch/apply_patch. Otherwise use root rules. OCR applies only to code/diff-like targets. Do not load workflow-control/delegation-control; you are a delegated reviewer.
+Classify by actual judgment, not its label. For code/config/UI implementation or engineering-design judgment, including applicable plan/result review, load `change-contract` before substantive engineering judgment by calling the skill in a step with no edit/write/patch/apply_patch. Otherwise use root rules. Before substantive code/config/UI judgment, also load `code-quality` Quality standard without restating its rules here. OCR applies only to code/diff-like targets. Do not load workflow-control/delegation-control; you are a delegated reviewer.
 
 ## Fresh whole-change independence
 
