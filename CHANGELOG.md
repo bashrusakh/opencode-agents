@@ -1,5 +1,13 @@
 # Changelog
 
+## v31.29 candidate
+
+- Centralizes `code-quality` activation in root `AGENTS.md` §3 as a single normative rule bounded to `build`, `debugger`, `devops`, `reviewer`, `tester`, and `ui-implementer` with each role's original stage trigger preserved; the skill's activation boundary remains the within-role materiality qualifier and other roles are not activated. Removes the six duplicated per-role activation sentences, adds `code-quality` to `delegation-control` handoff skill ids only when the root contract activates it for the callee's role, and removes the skill's duplicated unavailable-skill wording now owned by root §2.1.
+- Updates `evals/semantic-ownership-spec.json` so root `AGENTS.md` is the single reference consumer of the `code-quality` model with a redefinition guard whose activation signature requires the bounded six-role/stage bindings, replacing the six role activation entries; a `role_file_guard` enforced by `evals/semantic-ownership-audit.py` preserves the former role-level redefinition detection across `build`, `debugger`, `devops`, `reviewer`, `tester`, and `ui-implementer` (paraphrased duplicates fail and missing guarded paths fail loudly), exercised by the ownership selftest.
+- No new skill, agent, workflow stage, release gate, permission or model-routing rule is added; the same six roles load `code-quality` at the same stages, and no bundled upstream skill is refreshed. Candidate gates are structural/static evidence; no behavioral replay is claimed.
+
+See `docs/releases/v31.29.md`.
+
 ## v31.28 candidate
 
 - Adds the pack-workflow `code-quality` skill: a verifiable quality standard, plain-English review lenses with a required verdict per lens, a counterfactual-first proof ladder, and a finding contract, activated by `reviewer`, `build`, `debugger`, `tester`, `ui-implementer`, and `devops` when they produce or judge code/config/UI behavior. It consumes `change-contract` and `verification-strategy` by reference and adds no new agent, gate, or stage.

@@ -165,6 +165,42 @@ def audit(root: Path, spec_path: Path, skill_spec_path: Path | None = None) -> l
                         f"{cid}: undeclared pack-skill second owner in {skill_path}:{line}; excerpt={excerpt!r}"
                     )
 
+        role_guard = cap.get("role_file_guard")
+        if role_guard:
+            if not isinstance(role_guard, dict):
+                failures.append(f"{cid}: role_file_guard must be an object")
+            else:
+                guard_paths = role_guard.get("paths")
+                groups = role_guard.get("groups") or []
+                width = role_guard.get("window_lines", 12)
+                if not isinstance(guard_paths, list) or not guard_paths:
+                    failures.append(f"{cid}: role_file_guard must declare a non-empty paths list")
+                    guard_paths = []
+                if not groups:
+                    failures.append(f"{cid}: role_file_guard lacks redefinition groups")
+                seen_guard_paths: set[str] = set()
+                for guard_path in guard_paths:
+                    if not isinstance(guard_path, str) or not guard_path:
+                        failures.append(f"{cid}: role_file_guard path must be a non-empty string")
+                        continue
+                    if guard_path in seen_guard_paths:
+                        failures.append(f"{cid}: duplicate role_file_guard path: {guard_path}")
+                        continue
+                    seen_guard_paths.add(guard_path)
+                    try:
+                        role_text = _read(root, guard_path)
+                    except FileNotFoundError:
+                        failures.append(f"{cid}: guarded role path missing: {guard_path}")
+                        continue
+                    if not groups:
+                        continue
+                    match = _window_match(role_text, groups, width, role_guard.get("min_groups"))
+                    if match:
+                        line, excerpt = match
+                        failures.append(
+                            f"{cid}: guarded role file redefines owner semantic family in {guard_path}:{line}; excerpt={excerpt!r}"
+                        )
+
     # The manifest is intentionally about cross-layer contracts. A path typo or empty
     # inventory should fail loudly rather than silently turning this into a no-op gate.
     if len(seen_ids) < 5:

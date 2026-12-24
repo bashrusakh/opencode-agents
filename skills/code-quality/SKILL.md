@@ -9,7 +9,7 @@ description: "Use when an active role produces or judges code/config/UI behavior
 
 Load only when the active role produces or materially judges code/config/UI behavior. Do not load for unrelated research, routing, or metadata-only work, and do not use taste or a preferred patch shape as a substitute for the standard below.
 
-`change-contract` owns how to make an implementation/baseline/regression change. `verification-strategy` owns verification layers and tester activation. This skill owns only the quality standard, lens catalog, class-completeness discipline, proof ladder, and finding contract. Consume `change-contract` by reference for evidence validity, preservation, and freshness; consume `verification-strategy` by reference for layer choice. Do not restate those rules here. This skill adds no new gate or stage and grants no mutation authority. If it is unavailable when a producing or judging stage requires it, report `Skill: code-quality unavailable` instead of inventing a standard.
+`change-contract` owns how to make an implementation/baseline/regression change. `verification-strategy` owns verification layers and tester activation. This skill owns only the quality standard, lens catalog, class-completeness discipline, proof ladder, and finding contract. Consume `change-contract` by reference for evidence validity, preservation, and freshness; consume `verification-strategy` by reference for layer choice. Do not restate those rules here. This skill adds no new gate or stage and grants no mutation authority.
 
 ## Quality standard
 

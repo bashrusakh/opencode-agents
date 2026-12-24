@@ -2451,11 +2451,38 @@
       ],
       "consumers": [
         {
-          "path": "agents/reviewer.md",
-          "mode": "consume",
+          "path": "AGENTS.md",
+          "mode": "reference",
           "activation_signature": [
             [
-              "`code-quality` Quality standard"
+              "`code-quality`[^\\n]*quality standard, review lenses, proof ladder and finding contract"
+            ],
+            [
+              "only these six roles do[^\\n]*skill's activation boundary[^\\n]*within-role materiality qualifier"
+            ],
+            [
+              "other roles do not activate it"
+            ],
+            [
+              "`build`[^\\n]*before implementation proof and pre-return self-review"
+            ],
+            [
+              "`debugger`[^\\n]*before selecting a fix or judging its evidence"
+            ],
+            [
+              "`devops`[^\\n]*before judging a semantic repository/config edit"
+            ],
+            [
+              "`reviewer`[^\\n]*before substantive code/config/UI judgment"
+            ],
+            [
+              "`tester`[^\\n]*for code/config/UI verification"
+            ],
+            [
+              "`ui-implementer`[^\\n]*before the first UI edit and final self-review"
+            ],
+            [
+              "`change-contract` and `verification-strategy` own their rules by reference"
             ]
           ],
           "forbidden_redefinition": {
@@ -2469,72 +2496,35 @@
                 "before/after"
               ],
               [
-                "proof ladder"
+                "confirmed defect"
               ]
             ]
           }
-        },
-        {
-          "path": "agents/build.md",
-          "mode": "specialize",
-          "activation_signature": [
-            [
-              "`code-quality` Quality standard"
-            ]
-          ]
-        },
-        {
-          "path": "agents/debugger.md",
-          "mode": "specialize",
-          "activation_signature": [
-            [
-              "`code-quality` Quality standard"
-            ]
-          ]
-        },
-        {
-          "path": "agents/tester.md",
-          "mode": "consume",
-          "activation_signature": [
-            [
-              "`code-quality` Quality standard"
-            ]
-          ],
-          "forbidden_redefinition": {
-            "window_lines": 18,
-            "groups": [
-              [
-                "counterfactual"
-              ],
-              [
-                "before and after",
-                "before/after"
-              ],
-              [
-                "proof ladder"
-              ]
-            ]
-          }
-        },
-        {
-          "path": "agents/ui-implementer.md",
-          "mode": "specialize",
-          "activation_signature": [
-            [
-              "`code-quality` Quality standard"
-            ]
-          ]
-        },
-        {
-          "path": "agents/devops.md",
-          "mode": "specialize",
-          "activation_signature": [
-            [
-              "`code-quality` Quality standard"
-            ]
-          ]
         }
-      ]
+      ],
+      "role_file_guard": {
+        "paths": [
+          "agents/build.md",
+          "agents/debugger.md",
+          "agents/devops.md",
+          "agents/reviewer.md",
+          "agents/tester.md",
+          "agents/ui-implementer.md"
+        ],
+        "window_lines": 18,
+        "groups": [
+          [
+            "counterfactual"
+          ],
+          [
+            "before and after",
+            "before/after"
+          ],
+          [
+            "proof ladder"
+          ]
+        ]
+      }
     },
     {
       "id": "code_to_ui_routing_boundary",

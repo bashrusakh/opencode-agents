@@ -1,6 +1,6 @@
 # OpenCode Agent Rules
 
-**Pack version: v31.28**
+**Pack version: v31.29**
 
 **These rules are normative for every agent. Runtime/tool permissions and hard role boundaries are ceilings. Project-local rules may restrict work further, but cannot grant a capability that the runtime or role denies.**
 
@@ -103,13 +103,20 @@ Agent roles are capability boundaries. User wording, project guidance, a skill, 
 
 ## 3. Conditional shared contracts
 
-Detailed procedures are intentionally **not global**. Load them only when the current role contract activates them for the current invocation:
+Detailed procedures are intentionally **not global**. Load them only when the current role contract, this root contract, or the applicable skill's activation boundary activates them for the current invocation:
 
 - `workflow-control` — user-facing/primary workflow normalization, Startup/Update, user-approvable gates, persistent-planning activation, repository/publication ownership, and workflow-owner final reporting. `mode: all` roles load it only while actually primary; delegated children do not infer this contract.
 - `delegation-control` — caller-side delegation/handoff construction, child-session freshness, routing/fallback, evidence reuse/review cadence, and workflow-created resource reconciliation. Load only when the active invocation is allowed and expected to dispatch/reconcile subagents.
 - `change-contract` — behavioral-contract, mutation-baseline, right-level implementation, regression, and verification-freshness semantics for roles that implement or judge code/config/UI changes. A role loads it only for the applicable implementation/judgment stage, not for unrelated research/metadata work.
+- `code-quality` — quality standard, review lenses, proof ladder and finding contract. `change-contract` and `verification-strategy` own their rules by reference. Other roles do not activate it; only these six roles do, each within the skill's activation boundary as the within-role materiality qualifier:
+  - `build`: before implementation proof and pre-return self-review.
+  - `debugger`: before selecting a fix or judging its evidence.
+  - `devops`: before judging a semantic repository/config edit.
+  - `reviewer`: before substantive code/config/UI judgment.
+  - `tester`: for code/config/UI verification.
+  - `ui-implementer`: before the first UI edit and final self-review.
 
-Role files state activation boundaries. Load by actual stage, not task length, complexity or keywords; root remains active.
+Role files, this root contract, and the skills' activation boundaries state when a contract applies. Load by actual stage, not task length, complexity or keywords; root remains active.
 
 Resource/provider-specific procedure belongs in a dedicated role/skill rather than this universal root. For repository-state provenance use `git-provenance` when the active workflow/role requires it; owned-PR lifecycle sequencing belongs to `pr-readiness`; session-history retrieval belongs to `session-evidence`; UI source/provider ordering belongs to `ui-component-sources`.
 
