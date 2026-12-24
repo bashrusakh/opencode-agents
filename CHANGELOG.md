@@ -1,8 +1,16 @@
 # Changelog
 
-## v31.27 candidate
+## v31.28 candidate
 
 - Adds the pack-workflow `code-quality` skill: a verifiable quality standard, plain-English review lenses with a required verdict per lens, a counterfactual-first proof ladder, and a finding contract, activated by `reviewer`, `build`, `debugger`, `tester`, `ui-implementer`, and `devops` when they produce or judge code/config/UI behavior. It consumes `change-contract` and `verification-strategy` by reference and adds no new agent, gate, or stage.
+- Requires an issue-closing reference in PR metadata when a PR resolves an issue: the body carries the host's exact closing keyword (GitHub's is `Fixes #N`), and a plain link or `Related to #N` does not close the issue; an intermediate Draft already carries the reference when it applies. `repository-workflow` carries the issue's canonical identity into PR metadata accordingly.
+- Adds a Markdown writing and reviewing standard to `PROJECT_RULES.md`: start from the reader's question by document type, keep pages easy to scan, and review the rendered change for links, tables and code blocks; in role and skill files it applies to explanatory prose while preserving front matter, activation conditions and decision boundaries.
+- No bundled upstream skills are refreshed in this release, and no permission, workflow-stage, release-gate or model-routing rule changes; the only role changes are the one `code-quality` activation sentence in each of the six activating agents. Candidate gates are structural/static evidence; no behavioral replay is claimed.
+
+See `docs/releases/v31.28.md`.
+
+## v31.27 candidate
+
 - Synchronizes bundled upstream skills: GrayMatter guidance to v0.22.0 (degraded vector-recall diagnostics, store backup/restore and rollback limits; no store upgrade is authorized), Open Code Review guidance to v1.14.15 (workspace snapshot capture and omissions, resume identity, `--max-tools` semantics, and the delegation caveat that host reads inspect the live workspace), and the ten Jeffallan skills to v0.6.2 with Nuxt coverage preserved (`vue-expert` keeps `references/nuxt.md` and adds a non-Nuxt SSR reference). Vendor guidance remains advisory.
 - Tightens contract loading: `change-contract` is advertised through the runtime skill surface instead of hidden, with an explicit `skill` deny in seven roles that must not load it; editing roles must call `change-contract` and `git-provenance` in a no-edit step before the first edit; `change-contract` makes the `git-provenance` baseline its own first step, routes to a matching visible language skill before editing, and narrows `verification-strategy` to invocations that plan broader-than-local verification or a broad readiness claim.
 - Moves `output-formatting` activation into root `AGENTS.md` (mandatory when preparing a PR, issue, release or public review; for substantive user-facing reports when organization, comparison, findings or limitations materially shape presentation; not for short replies or progress updates; internal handoffs only when actually preparing the specified artifact) and adds a clear-code standard to `change-contract` (simple, maintainable code; no unjustified wrappers or kludges; official documentation when material).
