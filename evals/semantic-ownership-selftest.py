@@ -14,15 +14,33 @@ assert module_spec and module_spec.loader
 module_spec.loader.exec_module(mod)
 
 
-def write_fixture(root: Path, consumer: str, owner: str | None = None, mode: str = "reference") -> Path:
+def write_fixture(
+    root: Path,
+    consumer: str,
+    owner: str | None = None,
+    mode: str = "reference",
+    guarded_path: str | None = None,
+    guarded_text: str | None = None,
+) -> Path:
     (root / "roles").mkdir(parents=True, exist_ok=True)
     owner_text = owner or "Canonical owner defines a bounded shared delegation packet with a goal and stopping boundary.\n"
     (root / "ROOT.md").write_text(owner_text, encoding="utf-8")
     (root / "roles/consumer.md").write_text(consumer, encoding="utf-8")
+    if guarded_path is not None:
+        (root / guarded_path).parent.mkdir(parents=True, exist_ok=True)
+        if guarded_text is not None:
+            (root / guarded_path).write_text(guarded_text, encoding="utf-8")
+    guard_groups = [
+        ["goal", "objective"],
+        ["scope", "target"],
+        ["action ceiling", "allowed action"],
+        ["evidence", "deliverable"],
+        ["stop", "escalat"]
+    ]
     caps = []
     # Keep five minimal capabilities so manifest-size anti-no-op protection is exercised.
     for idx in range(5):
-        caps.append({
+        cap = {
             "id": f"cap_{idx}",
             "owner": "ROOT.md",
             "owner_signature": [["Canonical owner"]],
@@ -32,16 +50,17 @@ def write_fixture(root: Path, consumer: str, owner: str | None = None, mode: str
                 "activation_signature": [["inherits shared delegation contract"]],
                 "forbidden_redefinition": {
                     "window_lines": 8,
-                    "groups": [
-                        ["goal", "objective"],
-                        ["scope", "target"],
-                        ["action ceiling", "allowed action"],
-                        ["evidence", "deliverable"],
-                        ["stop", "escalat"]
-                    ]
+                    "groups": guard_groups
                 }
             }]
-        })
+        }
+        if guarded_path is not None:
+            cap["role_file_guard"] = {
+                "paths": [guarded_path],
+                "window_lines": 8,
+                "groups": guard_groups
+            }
+        caps.append(cap)
     spec_path = root / "spec.json"
     spec_path.write_text(json.dumps({"schema_version": 1, "capabilities": caps}), encoding="utf-8")
     return spec_path
@@ -87,6 +106,43 @@ with tempfile.TemporaryDirectory(prefix="semantic-owner-selftest-") as td:
         mode="specialize",
     )
     expect(not mod.audit(specialize, spec), "role-local specialization without shared-policy redefinition should pass")
+
+    guard_clean = base / "guard-clean"; guard_clean.mkdir()
+    spec = write_fixture(
+        guard_clean,
+        "This role inherits shared delegation contract. It adds only a role-local execution loop.\n",
+        guarded_path="roles/reviewer.md",
+        guarded_text="This role applies a local execution loop without restating the owner policy.\n",
+    )
+    expect(not mod.audit(guard_clean, spec), "clean guarded role file should pass")
+
+    guard_duplicate = base / "guard-duplicate"; guard_duplicate.mkdir()
+    spec = write_fixture(
+        guard_duplicate,
+        "This role inherits shared delegation contract. It adds only a role-local execution loop.\n",
+        guarded_path="roles/reviewer.md",
+        guarded_text=(
+            "Every handoff must state its objective, target scope, allowed action ceiling, "
+            "expected evidence deliverable, and stop/escalation boundary.\n"
+        ),
+    )
+    findings = mod.audit(guard_duplicate, spec)
+    expect(
+        any("guarded role file redefines owner semantic family" in f for f in findings),
+        "paraphrased duplicate in guarded role file was not rejected",
+    )
+
+    guard_missing = base / "guard-missing"; guard_missing.mkdir()
+    spec = write_fixture(
+        guard_missing,
+        "This role inherits shared delegation contract. It adds only a role-local execution loop.\n",
+        guarded_path="roles/missing.md",
+    )
+    findings = mod.audit(guard_missing, spec)
+    expect(
+        any("guarded role path missing" in f for f in findings),
+        "missing guarded role path was not rejected",
+    )
 
     skilldup = base / "skill-duplicate"; skilldup.mkdir()
     (skilldup / "roles").mkdir(); (skilldup / "skills/helper").mkdir(parents=True); (skilldup / "evals").mkdir()
